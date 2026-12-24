@@ -22,7 +22,7 @@ On 2026-12-24 both communities were released at `058e9ed` (PR 29, holiday warnin
 ## Known limits
 
 - Nobody is told when a review is late or the holiday list is about to end.
-- GitHub now requires a pull request and a passing, up-to-date `select` check on `main`. That check only chooses which communities to test, so a failed community test does not yet block a merge. Requiring `food-help-verification` instead closes this.
+- GitHub requires a pull request and a passing, up-to-date `food-help-verification` on `main`.
 - Release branches cannot be deleted or moved backwards, and only the operator can move them. See [rollback](deployment.md#rollback).
 - Real-phone installation has not been recorded as tested.
 - The hub's browser tests are not part of the GitHub checks, which run community checks only.
@@ -36,7 +36,7 @@ On 2026-12-24 both communities were released at `058e9ed` (PR 29, holiday warnin
 ## Decisions for the operator
 
 1. **Holidays.** Add the rest of 2027's Ontario public holidays to both sites?
-2. **Automatic hours maintenance.** Version 2 of SO-001 is built and simulated. Connecting it follows [these steps](../operations/service.md#turning-it-on). Before it may publish: amend the Airtable rules that require separate approval of each fact, merge and release; decide what the site says, since its methodology page says resources are published only after operator review; and finish the data rights review for each cleared listing.
+2. **Scheduled hours checks.** SO-001 can be worked directly by [a scheduled agent](../operations/scheduled-agent.md), for investigation only. It waits for a supervised first run and the operator's grant. Before anything automatic may publish: amend the Airtable rules that require separate approval of each fact, merge and release; decide what the site says, since its methodology page says resources are published only after operator review; and finish the data rights review for each cleared listing.
 3. **Brockville in search engines:** allow it?
 4. **A stand-in.** Nobody is named to approve or release if the operator is unavailable.
 
@@ -46,5 +46,7 @@ Settled on 2026-12-24, but not yet in effect because nothing here runs SO-001:
 - Airtable keeps each listing's last investigation and next date, so an unsettled listing no longer stays first in line. Listings that are held, assigned or awaiting a proposal are left out.
 
 ## Later, if wanted
+
+To let more hours checks settle without a person, smallest first: give each location its own provider page as evidence where one exists; stop repeating hours in listing descriptions; turn schedules written only as text into structured ones; record a rights decision per listing. Each is an ordinary listing change with its own approval. None loosens a rule.
 
 Not started, and not commitments: a private reminder for late reviews; another community; other directory types on the same software.

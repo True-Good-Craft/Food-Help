@@ -12,7 +12,7 @@ The directories need only a static host and a domain. Everything else here suppo
 
 No AI provider is a dependency. `AGENTS.md` holds the instructions; `CLAUDE.md` only points to it, and any other tool's file should do the same.
 
-**Lighthouse** names two things. *Lighthouse* is True Good Craft's separate monitoring project: it runs the analytics collector and is the intended independent observer of live sites. No observer verdict reaches this repository yet, so a person checks each release. [This](../operations/service.md#lighthouse) is what it would report. *Lighthouse Operations* is the Airtable base below.
+**Lighthouse** names two things. *Lighthouse* is True Good Craft's separate monitoring project: it runs the analytics collector and is the intended independent observer of live sites. No observer verdict reaches this repository, so a person checks each release. *Lighthouse Operations* is the Airtable base below.
 
 ## Environment variables
 
@@ -43,11 +43,12 @@ True Good Craft plans and governs its projects in an Airtable base named **Light
 | Projects | Food Help's entry and current authority |
 | Standing Orders | Recurring work, such as SO-001 |
 | Authorizations | Permission to run a standing order. A requested one grants nothing |
-| Operations Runs | One row per occurrence and its result |
+| Tasks | Assigned work. For SO-001 the task is also the execution record |
+| Operations Runs | Not used for ordinary scheduled work |
 | Agent Rules, Agents | Organization-wide rules and who may act |
 | Listings | Read-only copy of published listings |
 | Updates | Proposed listing corrections and their approval |
-| Communities, Communications, Tasks, Agent Activity, Agent Log | Supporting records |
+| Communities, Communications, Agent Activity, Agent Log | Supporting records |
 
 ### The listings copy
 
@@ -61,7 +62,8 @@ One row per field. Status moves New → Ready → Approved → In PR → Applied
 
 Recorded from a read-only check. Nothing in Airtable was changed.
 
-- SO-001 is a draft, limited to simulation, with no due date. No authorization is in force and no run exists.
+- SO-001 is paused in Investigation mode, with no due date. One grant is requested and none is in force. No run exists.
+- The job expects some values it does not find yet: [what a grant and order must hold](../operations/scheduled-agent.md#what-the-steps-enforce).
 - The rules for delegated dispatch, execution, authorization checks and publication boundaries are active. They still require the operator's separate approval of facts, merging and release.
 - Listings now carry Last Investigation, Investigation Outcome and Next Investigation, set by whoever investigates. The daily refresh does not touch them. Review dates in `resources.json` record something else: when the public listing was last reviewed.
 - Some Kingston listings are held for an answer or already assigned. The reasons stay in Airtable.

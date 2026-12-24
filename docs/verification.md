@@ -23,7 +23,7 @@ Automated accessibility checks cannot establish complete accessibility. Before a
 | Part | Covers |
 | --- | --- |
 | `select`, `check` | The communities a change affects, in three browsers |
-| `contract` | SO-001's messages, rules and full simulated lifecycle |
+| `contract` | SO-001's rules, direct steps and full simulated lifecycle |
 | `scope` | What an automated pull request may contain, judged by the base branch's code |
 
 An ordinary pull request from a person passes `scope` without limits. Bots, `automation/` branches and change records never do. The project homepage's browser tests are still separate: run `npm run project:check`.

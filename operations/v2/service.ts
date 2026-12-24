@@ -8,13 +8,14 @@ import { assertDataset } from '../../src/validation.ts';
 import { publicDataHash } from '../../scripts/lib/public-data.ts';
 import { canonical, listingHash, sha256 } from '../identity.ts';
 import { refusals, type Action, type Authority } from './authority.ts';
-import { addDays, asObservation, asPacket, localInstant, parseReference, parseResult, policyHash, readListingKey, Refusal, type ChangeRecord, type Observation, type Packet, type Policy, type Reference } from './contract.ts';
+import { asObservation, asPacket, parseReference, parseResult, policyHash, readListingKey, Refusal, type ChangeRecord, type Observation, type Packet, type Policy, type Reference } from './contract.ts';
 import { rebase, sourceProblem } from './corrections.ts';
 import { evaluate, resultHash, type Capture, type Settled } from './evaluate.ts';
 import { localTime } from '../../src/domain.ts';
 import { comparePublication, type Expected } from './publication.ts';
 import { automationBranch, changesFolder, mergeAnswer, recordPath, releaseProblems, scopeProblems, type ChangedFile, type PullRequest, type ReadFile } from './scope.ts';
 import { selectBatch, type QueueRow } from './schedule.ts';
+import { followUpKey, investigated, nextDue, openQuestions, summarize, webEvidence, webKey } from './records.ts';
 
 export type Write = { id: string; table: 'Listings' | 'Tasks' | 'Communications' | 'Updates' | 'Operations Runs' | 'Operation Events' | 'Standing Orders'; key: string; fields: Record<string, unknown> };
 export type Ports = {
@@ -96,7 +97,7 @@ export class ExecutionService {
       this.write(state, run, [
         { table: 'Operations Runs', key: run_id, fields: { 'Execution Identifier': occurrence_id, 'Execution Mode': mode[0]!.toUpperCase() + mode.slice(1), Trigger: 'Scheduled', Status: run.packet ? 'Running' : 'Completed', 'Started At': now.toISOString(), 'Retry Count': 0, 'Records Inspected': 0, ...(run.packet ? {} : { 'Finished At': now.toISOString(), Outcome: 'No eligible listings. No worker was started.' }) } },
         { table: 'Operation Events', key: `${run_id}:start`, fields: { Producer: 'Airtable', 'Event Type': run.packet ? 'Dispatched' : 'Investigation completed', 'Processing Status': 'Accepted', 'Observed At': now.toISOString(), Revision: source.revision } },
-        { table: 'Standing Orders', key: reference.order_id, fields: { 'Last Run': now.toISOString(), ...(run.packet ? {} : { 'Last Successful Run': now.toISOString(), 'Last Outcome': 'No eligible listings.', 'Next Due': this.nextDue(today) }) } },
+        { table: 'Standing Orders', key: reference.order_id, fields: { 'Last Run': now.toISOString(), ...(run.packet ? {} : { 'Last Successful Run': now.toISOString(), 'Last Outcome': 'No eligible listings.', 'Next Due': nextDue(today, this.policy) }) } },
       ]);
       return { run_id, status: run.status, repeated: false, listings: queue.selected.length };
     });
@@ -265,7 +266,6 @@ export class ExecutionService {
       publications: Object.values(state.publications).map(({ run_id, community, stage, held_at, reason, number, commit }) => ({ run_id, community, stage, held_at, reason, pull_request: number, commit })) }));
   }
 
-  private nextDue(today: string): string { return localInstant(addDays(today, 1), this.policy.run_at, this.policy.time_zone); }
   private notStopped(): void { const stopped = this.store.read(state => state.stopped); if (stopped) throw new Refusal('emergency_stop', stopped); }
   private allow(action: Action, reference: Reference, authority: Authority, options = {}): void { const no = refusals(action, reference, authority, this.policy, this.clock(), options); if (no.length) throw new Refusal(no.includes('emergency_stop') ? 'emergency_stop' : 'not_authorized', no.join(', ')); }
   private opened(run_id: string, token: string): Run { const run = this.store.read(state => Object.hasOwn(state.runs, run_id) ? state.runs[run_id] : undefined); if (!run?.token_sha256 || !same(run.token_sha256, sha256(token))) throw new Refusal('unauthorized', 'That run and token do not match.'); return run; }
@@ -293,18 +293,18 @@ export class ExecutionService {
     run.status = 'accepted'; run.settled = settled; this.release(state, run);
     const writes: Omit<Write, 'id'>[] = [];
     for (const item of settled) {
-      const { id } = readListingKey(item.listing_key)!, task = `v1:${JSON.stringify([packet.community, `verify-${id}-${packet.today}`])}`, questions = [...item.questions, ...item.escalations.map(entry => entry.detail)];
-      writes.push({ table: 'Listings', key: item.listing_key, fields: { 'Last Investigation': packet.today, 'Investigation Outcome': item.outcome, 'Next Investigation': item.next_investigation, 'Consecutive Failures': 0, ...(item.disposition === 'follow_up' ? { 'Pending Resolution': questions.join('\n') || 'A correction was suggested. Decide whether to propose it.', 'Active Assignment': task } : {}), ...(['propose', 'publish'].includes(item.disposition) ? { 'Pending Proposal': run_id } : {}) } });
-      if (item.disposition !== 'settled') writes.push({ table: 'Tasks', key: task, fields: { Type: 'Verification', Status: item.disposition === 'follow_up' ? 'New' : 'Review', 'Next Action': item.next_investigation, 'Handoff note': questions.join('\n') || 'See the linked proposals.', Listings: item.listing_key } });
-      for (const change of item.changes) for (const source of change.sources) writes.push({ table: 'Communications', key: `web:${sha256(`${source.url} ${source.excerpt}`).slice(0, 24)}:${packet.today}`, fields: { Channel: 'Other', Direction: 'Internal', 'Source System': 'Web', 'Original URL': source.url, 'Occurred At': source.observed_at, 'Relevant Content': source.excerpt, Listing: item.listing_key } });
+      const { id } = readListingKey(item.listing_key)!, task = followUpKey(packet.community, id, packet.today), questions = openQuestions(item);
+      writes.push({ table: 'Listings', key: item.listing_key, fields: { ...investigated(item, packet.today), ...(item.disposition === 'follow_up' ? { 'Pending Resolution': questions, 'Active Assignment': task } : {}), ...(['propose', 'publish'].includes(item.disposition) ? { 'Pending Proposal': run_id } : {}) } });
+      if (item.disposition !== 'settled') writes.push({ table: 'Tasks', key: task, fields: { Type: 'Verification', Status: item.disposition === 'follow_up' ? 'New' : 'Review', 'Next Action': item.next_investigation, 'Handoff note': questions, Listings: item.listing_key } });
+      for (const change of item.changes) for (const source of change.sources) writes.push({ table: 'Communications', key: webKey(source.url, source.excerpt, packet.today), fields: { ...webEvidence(source), Listing: item.listing_key } });
       if (['propose', 'publish'].includes(item.disposition)) for (const change of item.changes) writes.push({ table: 'Updates', key: `${run_id}:${item.listing_key}:${change.path}`, fields: { Listing: item.listing_key, 'JSON Path': change.path, 'Current Value': canonical(change.current), 'Proposed Value': canonical(change.proposed), 'Source Quote': change.sources.map(source => source.excerpt).join('\n'), 'Listing Hash At Proposal': change.listing_sha256, Status: item.disposition === 'publish' ? 'In PR' : 'New', 'Package ID': run_id, Task: task } });
     }
     const exceptions = settled.filter(item => ['follow_up', 'propose'].includes(item.disposition));
-    const summary = `${settled.length} checked; ${settled.filter(item => item.outcome === 'Confirmed unchanged').length} confirmed; ${settled.flatMap(item => item.changes).length} changes prepared; ${exceptions.length} need a person.`;
+    const summary = summarize(settled);
     writes.push({ table: 'Operations Runs', key: run_id, fields: { Status: exceptions.length ? 'Review' : 'Completed', 'Finished At': now, 'Records Inspected': settled.length, Exceptions: exceptions.length, 'Proposed Changes': settled.flatMap(item => item.changes).length, 'Validation Result': exceptions.length ? 'REVIEW' : 'GO', Outcome: summary, Evidence: [...captures.values()].map(item => `${item.status} ${item.url} ${item.observed_at} ${item.sha256}`).join('\n') } });
     writes.push({ table: 'Operation Events', key: event_id, fields: { Producer: 'Food Help', 'Event Type': 'Investigation completed', 'Processing Status': 'Accepted', 'Observed At': now, Revision: packet.base.source_revision } });
     // The occurrence is finished even if some listings still wait for a person or a release.
-    writes.push({ table: 'Standing Orders', key: order_id, fields: { 'Last Successful Run': now, 'Last Outcome': summary, 'Consecutive Failures': 0, 'Next Due': this.nextDue(packet.today) } });
+    writes.push({ table: 'Standing Orders', key: order_id, fields: { 'Last Successful Run': now, 'Last Outcome': summary, 'Consecutive Failures': 0, 'Next Due': nextDue(packet.today, this.policy) } });
     this.write(state, run, writes);
     if (record && text !== undefined && mode === 'execution') {
       const { folder } = this.policy.communities[packet.community]!;

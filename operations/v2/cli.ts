@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
-// Version 2 commands behind `npm run job`. Only `fetch` and `submit` contact anything, and only the address given to them.
+// Version 2 commands behind `npm run job`. Only `capture`, `fetch` and `submit` contact a site,
+// and only the address given to them. `step` also asks GitHub for the current main branch.
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -9,22 +10,25 @@ import { generateContracts } from '../../scripts/lib/contracts.ts';
 import { generateOperationsContracts } from './generate.ts';
 import type { Policy } from './contract.ts';
 
-export const commands = ['settings', 'queue', 'fetch', 'review', 'submit', 'expected', 'simulate', 'serve', 'scenario', 'score'];
+export const commands = ['fields', 'step', 'capture', 'settings', 'queue', 'fetch', 'review', 'submit', 'expected', 'simulate', 'serve', 'scenario', 'score'];
 export const usage = `Version 2 jobs:
+  fields                                            the record fields whose IDs a run needs
+  step     --run <folder> [--agent <name>] [--ids <json>] [--reads <json>] [--result <json>]   the next thing to do (operations/scheduled-agent.md)
+  capture  --run <folder> --url <https address> [--file <saved page text>]   keep a provider page as evidence
   settings                                          the adopted settings and their fingerprint
   queue    --rows <json> --site <folder> [--now <ISO time>]   order an exported queue, offline
   fetch    --service <url> --run <id> --out <packet.json>     get assigned work (token in FOOD_HELP_RUN_TOKEN)
   review   --packet <json> --result <json> --site <folder> [--policy <json>]   check a result before sending it
   submit   --service <url> --run <id> --result <json>         send a result (token in FOOD_HELP_RUN_TOKEN)
   expected --site <folder>                          the revision and data hash an observer should see
-  simulate                                          the whole lifecycle on a fictional community
+  simulate                                          both the direct agent and the full lifecycle, on a fictional community
   serve    [--port <n>]                             a local practice service with one fictional assignment
   scenario --out <folder> --key <file outside this repository> [--seed <text>]   an unseen continuity test
   score    --answer <json> --key <json>             mark a continuity test`;
 
 export async function run(command: string, args: string[]): Promise<void> {
   const option = { type: 'string' } as const;
-  const { values } = parseArgs({ args, options: { rows: option, site: option, now: option, service: option, run: option, out: option, packet: option, result: option, port: option, key: option, seed: option, answer: option, policy: option } });
+  const { values } = parseArgs({ args, options: { rows: option, site: option, now: option, service: option, run: option, out: option, packet: option, result: option, port: option, key: option, seed: option, answer: option, policy: option, agent: option, ids: option, reads: option, url: option, file: option } });
   const need = (name: keyof typeof values) => { const value = values[name]; if (!value) throw new Error(`${command} needs --${name}\n${usage}`); return value; };
   const json = async <T>(file: string) => JSON.parse(await readFile(file, 'utf8')) as T, print = (value: unknown) => { console.log(JSON.stringify(value, null, 2)); };
   const save = async (file: string, value: unknown) => { await mkdir(path.dirname(path.resolve(file)), { recursive: true }); await writeFile(file, typeof value === 'string' ? value : JSON.stringify(value, null, 2) + '\n'); };
@@ -45,7 +49,9 @@ export async function run(command: string, args: string[]): Promise<void> {
     return answer;
   };
 
-  if (command === 'settings') print({ policy_sha256: contract.policyHash(policy), policy });
+  if (command === 'fields') print((await import('./direct.ts')).fieldNames);
+  else if (command === 'step' || command === 'capture') { const direct = await import('./direct-cli.ts'); await direct[command]({ folder: need('run'), agent: values.agent, ids: values.ids, reads: values.reads, result: values.result, url: values.url, file: values.file, policy, now, json, save, print }); }
+  else if (command === 'settings') print({ policy_sha256: contract.policyHash(policy), policy });
   else if (command === 'queue') {
     const { selectBatch } = await import('./schedule.ts'), { site, data } = await source(), today = localTime(now, policy.time_zone).date;
     const queue = selectBatch({ rows: await json(need('rows')), data, site, community: site.deployment_id, policy, today }), brief = (items: typeof queue.selected) => items.map(({ listing_key, priority, reasons }) => ({ listing_key, priority, reasons }));
@@ -67,7 +73,9 @@ export async function run(command: string, args: string[]): Promise<void> {
       if (receipt?.publication) { const done = await world.publish(begun.run_id); console.log(`            publication ${done.stage}${done.reason ? `: ${done.reason}` : ''}`); if (done.stage !== 'verified') process.exitCode = 1; }
     }
     const held = world.rows.slice(0, 5); if (held.some(item => item.last_investigation) || world.started.length !== 3) process.exitCode = 1;
-    console.log(`Held listings untouched: ${held.every(item => !item.last_investigation)}. Workers started: ${world.started.length}. Everything above is fictional and stayed in memory.`);
+    console.log(`Held listings untouched: ${held.every(item => !item.last_investigation)}. Workers started: ${world.started.length}. Everything here is fictional and stays in memory.`);
+    const { simulateDirect } = await import('./direct-simulation.ts');
+    console.log('\nThe same days, worked directly by a scheduled agent in investigation mode:'); if (!simulateDirect(line => { console.log(line); })) process.exitCode = 1;
   } else if (command === 'serve') {
     const { createWorld, idOf } = await import('./simulation.ts'), { jobServer } = await import('./http.ts'), world = createWorld({ mode: 'investigation', now: now.toISOString() });
     world.authority.order.next_due = now.toISOString(); Object.assign(world.authority.grants[0]!, { granted_at: new Date(now.getTime() - 60000).toISOString(), expires_at: new Date(now.getTime() + 86400000).toISOString() });

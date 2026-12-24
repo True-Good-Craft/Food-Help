@@ -1,0 +1,103 @@
+{
+  "version": 2,
+  "event_id": "so-001-2026-12-25-9804dc90:result",
+  "job_id": "food-help.verify-hours",
+  "reference": {
+    "version": 2,
+    "mode": "investigation",
+    "project_key": "food-help",
+    "order_id": "SO-001",
+    "operation": "verify_hours",
+    "task_key": "so-001-2026-12-25",
+    "occurrence_id": "so-001-2026-12-25",
+    "run_id": "so-001-2026-12-25-9804dc90"
+  },
+  "base": {
+    "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "dataset_sha256": "783fb043e0d0e0271ca69e7a05c09987c57893ea0dd19fd0a961d740d7237053"
+  },
+  "policy_sha256": "8e238c5d8da5639fe092bea8343746c0a82ee917f5abb45e2b8a0dd833677512",
+  "worker": "scripted simulation",
+  "started_at": "2026-12-25T11:05:04.000Z",
+  "finished_at": "2026-12-25T11:05:04.000Z",
+  "status": "completed",
+  "findings": [
+    {
+      "listing_key": "v1:[\"harbourview\",\"place-06\"]",
+      "listing_sha256": "f8726874c7eb84f14c301d58295164e60ea32a64af4ca326258de6210ffd1ab3",
+      "corrections": [
+        {
+          "rule": "dated_exception",
+          "path": "schedule.exceptions[date=2027-01-01]",
+          "current": null,
+          "proposed": {
+            "date": "2027-01-01",
+            "intervals": []
+          },
+          "affected_from": "2027-01-01",
+          "affected_to": "2027-01-01",
+          "source_ids": [
+            "dated-0"
+          ]
+        }
+      ],
+      "open_questions": [],
+      "sources": [
+        {
+          "id": "regular",
+          "url": "https://place-06.example.org/hours",
+          "observed_at": "2026-12-25T11:05:04.000Z",
+          "access": "read",
+          "scope": "recurring",
+          "excerpt": "Open Fridays 10 a.m. to 1 p.m."
+        },
+        {
+          "id": "dated-0",
+          "url": "https://place-06.example.org/hours",
+          "observed_at": "2026-12-25T11:05:04.000Z",
+          "access": "read",
+          "scope": "dated",
+          "excerpt": "Closed on January 1, 2027."
+        }
+      ],
+      "conclusion": "correction_suggested"
+    },
+    {
+      "listing_key": "v1:[\"harbourview\",\"place-09\"]",
+      "listing_sha256": "14fa64c607f31d15f1f3fbcc36d9c97a93f24a74dcb7e4668c5697ad9a78ff3b",
+      "corrections": [],
+      "open_questions": [
+        "The season ended. Are there new dates?"
+      ],
+      "conclusion": "needs_confirmation",
+      "sources": [
+        {
+          "id": "regular",
+          "url": "https://place-09.example.org/hours",
+          "observed_at": "2026-12-25T11:05:04.000Z",
+          "access": "read",
+          "scope": "recurring",
+          "excerpt": "Open Mondays 10 a.m. to 1 p.m."
+        }
+      ]
+    },
+    {
+      "listing_key": "v1:[\"harbourview\",\"place-10\"]",
+      "listing_sha256": "fed67959ed0bb67a9b44a2c1237c1a59dc8e3ab60bceb17c062f33e5705428e1",
+      "corrections": [],
+      "open_questions": [],
+      "sources": [
+        {
+          "id": "regular",
+          "url": "https://place-10.example.org/hours",
+          "observed_at": "2026-12-25T11:05:04.000Z",
+          "access": "read",
+          "scope": "recurring",
+          "excerpt": "Open Tuesdays 10 a.m. to 1 p.m."
+        }
+      ],
+      "conclusion": "confirmed_unchanged"
+    }
+  ],
+  "problems": []
+}
