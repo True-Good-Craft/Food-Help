@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import { readFile, writeFile, mkdir, copyFile, readdir, rm } from 'node:fs/promises';
 import { build } from './build.ts';
 import { buildProject } from './build-project.ts';
+import { generateOperationsContracts } from '../operations/v2/generate.ts';
 import { digest } from './lib/web.ts';
 import { argumentsFor, starterSite } from './lib/selection.ts';
 const options = argumentsFor();
@@ -50,6 +51,7 @@ process.env.FOOD_HELP_TEST_DEPLOYMENTS = JSON.stringify(selected);
 for (const [file, expected] of Object.entries(untouchedFiles)) {
   if (digest(await readFile(`${independent.outDir}/${file}`)) !== expected) throw new Error(`A different deployment build contaminated the independent Exampleville artifact: ${file}`);
 }
+await generateOperationsContracts();
 await run('node_modules/typescript/bin/tsc', ['--noEmit']);
 await run('node_modules/typescript/bin/tsc', ['-p', 'tsconfig.worker.json']);
 await run('--test', ['tests/unit/*.test.ts', 'tests/contracts/*.test.ts']);

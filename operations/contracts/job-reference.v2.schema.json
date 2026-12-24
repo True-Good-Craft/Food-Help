@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:food-help:operations:job-reference:v2",
+  "title": "Job reference v2",
+  "description": "Exactly eight keys. It points at work already recorded elsewhere. It carries no instructions, links, limits, credentials or permission, and its mode grants nothing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "mode",
+    "project_key",
+    "order_id",
+    "operation",
+    "task_key",
+    "occurrence_id",
+    "run_id"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "mode": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/mode"
+    },
+    "project_key": {
+      "const": "food-help"
+    },
+    "order_id": {
+      "type": "string",
+      "pattern": "^SO-[0-9]{3}$"
+    },
+    "operation": {
+      "type": "string",
+      "pattern": "^[a-z][a-z_]{0,39}$"
+    },
+    "task_key": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/key"
+    },
+    "occurrence_id": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/key"
+    },
+    "run_id": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/key"
+    }
+  }
+}

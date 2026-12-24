@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: MPL-2.0
 // Local, offline checks for operational jobs. Nothing here contacts a service, writes to a
 // listing, opens a pull request or publishes. The directory application does not use this code.
-import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import Ajv from 'ajv/dist/2020.js';
 import type { Dataset, Resource, Site } from '../src/types.ts';
 import { localTime } from '../src/domain.ts';
 import { assertDataset, isPublished, validDate } from '../src/validation.ts';
+import { listingHash, sha256 } from './identity.ts';
+export { listingHash, sha256 };
 
 const read = (file: string) => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
 const ajv = new Ajv({ strict: true, allErrors: true });
@@ -86,13 +87,6 @@ export function selectListings(data: Dataset, site: Site, policy: Policy, limit:
   }
   due.sort((a, b) => a.priority - b.priority || a.reviewed_on.localeCompare(b.reviewed_on) || a.resource_id.localeCompare(b.resource_id));
   return { selected: due.slice(0, limit), deferred: due.slice(limit) };
-}
-
-const sorted = (value: unknown): unknown => Array.isArray(value) ? value.map(sorted) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a < b ? -1 : 1).map(([key, item]) => [key, sorted(item)])) : value;
-export const sha256 = (value: string | Uint8Array) => createHash('sha256').update(value).digest('hex');
-/** Identity of one listing's facts: its record plus its organization, with sorted keys and no spacing. */
-export function listingHash(data: Dataset, resource: Resource): string {
-  return sha256(JSON.stringify(sorted({ resource, organization: data.organizations.find(item => item.id === resource.organization_id) })));
 }
 
 const valueAt = (object: unknown, path: string) => path.split('.').reduce<unknown>((item, key) => item && typeof item === 'object' ? (item as Record<string, unknown>)[key] : undefined, object);

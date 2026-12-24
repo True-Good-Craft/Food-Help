@@ -1,22 +1,28 @@
 # Operational jobs
 
-A job is repeatable work on Food Help that a person or an AI tool can be assigned. This folder says exactly what a job may do and checks what it hands back. Everything here runs locally. Nothing listens for messages, runs on a schedule, contacts a service or publishes, and the site does not use any of it.
+A job is repeatable work on Food Help that a person or an AI tool can be assigned. This folder says exactly what a job may do and checks what it hands back. Everything here runs locally. Nothing is connected to a real service, runs on a schedule or publishes, and the site does not use any of it.
 
 | File | Purpose |
 | --- | --- |
 | `jobs/<id>.md` and `.json` | What the job is, for people and for the checks |
 | `contracts/*.schema.json` | The exact shape of an assignment and a result |
 | `policies/*.proposed.json` | Thresholds used by the version 1 dry run |
-| `lib.ts`, `cli.ts` | Checks, and the `npm run job` command |
+| `policies/verify-hours.v2.json` | Settings adopted by the operator for version 2 |
+| `v2/` | Version 2: selection, rules, execution service, simulation |
+| [`service.md`](service.md) | Version 2: interface, connections, stop, recovery, turning it on |
+| `lib.ts`, `cli.ts` | Version 1 checks, and the `npm run job` command |
 | `fixtures/` | A valid assignment, one with an injected instruction, and an example result |
 
 ## Jobs
 
 | Job | Standing order | State |
 | --- | --- | --- |
-| [`food-help.verify-hours`](jobs/food-help.verify-hours.md) | SO-001 | Dry run only |
+| [`food-help.verify-hours`, version 1](jobs/food-help.verify-hours.md) | SO-001 | Local dry run on real listings |
+| [`food-help.verify-hours`, version 2](jobs/food-help.verify-hours.v2.md) | SO-001 | Built and simulated. Not connected or authorized |
 
 The order ID belongs to Airtable, the job ID to this repository, and the operation (`verify_hours`) is the word used in the message.
+
+The rest of this page describes version 1, except the last section.
 
 ## Receiving an assignment
 
@@ -64,16 +70,7 @@ A worker's result can only claim blocked, failed or one of the three research ou
 
 ## Before any live use
 
-Each of these needs the operator's approval and a separate reviewed change:
-
-1. A new contract version for live work. Suggested additions: when it was issued and expires, the run ID, the source commit expected, and the rule revision it was approved under. The scope stays in this repository.
-2. A trusted sender, verified outside the message. The credential lives in the host's secret store.
-3. An independent read of the current Airtable order, authorization and run, matched to the message. If any is missing, paused, revoked or unreachable, the job stops as blocked.
-4. A durable record of occurrences, claimed before work starts, so two workers cannot take the same one.
-5. Selection from the Airtable queue. The operator has adopted the thresholds and the order (see [status](../docs/roadmap.md)), but version 1 still chooses by the review dates in `resources.json` and knows nothing of holds, assignments or next dates.
-6. A decision on whether the job may open a pull request. Merging and releasing stay with the operator.
-
-Any provider can then run it. The likely first is a Claude Code cloud task started by an API call, which would need its own adapter and no change here.
+Version 1 has no live mode and will not get one. [Version 2](service.md#turning-it-on) has the steps.
 
 ## Adding a job
 

@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test';
 import { expect } from '@playwright/test';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parse } from 'parse5';
@@ -7,6 +8,7 @@ import { files } from '../../scripts/build.ts';
 import { assertDataset } from '../../src/validation.ts';
 import { categoryFilter } from '../../src/domain.ts';
 import type { PublicDataset, Site } from '../../src/types.ts';
+import { publicDataHash } from '../../scripts/lib/public-data.ts';
 import { selectedBuilds } from '../selected.ts';
 type Node = { nodeName: string; value?: string; attrs?: { name: string; value: string }[]; childNodes?: Node[] };
 const nodes = (node: Node): Node[] => [node, ...(node.childNodes ?? []).flatMap(nodes)];
@@ -21,6 +23,8 @@ for (const { directory, sourceDir, production } of [...selectedBuilds, { directo
     const data = JSON.parse(await readFile(`${directory}/data/v1/resources.json`, 'utf8')) as PublicDataset; assertDataset(data, 'public');
     const site = JSON.parse(await readFile(`${sourceDir}/site.json`, 'utf8')) as Site;
     const source = JSON.parse(await readFile(`${sourceDir}/resources.json`, 'utf8')) as PublicDataset;
+    // An outside observer hashes the served file; a release can be checked only if the same hash comes from source.
+    expect(createHash('sha256').update(await readFile(`${directory}/data/v1/resources.json`)).digest('hex')).toBe(publicDataHash(site, source));
     expect(data.resources).toEqual(source.resources.filter(r => r.publication_status === 'published' && r.service_condition !== 'closed'));
     expect(new Set(data.resources.map(resource => resource.id)).size).toBe(data.resources.length);
     const output = await files(directory), sitemap = await readFile(`${directory}/sitemap.xml`, 'utf8');

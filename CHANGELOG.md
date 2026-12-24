@@ -7,6 +7,7 @@ Notable user-visible changes to Food Help are recorded here. Community publicati
 ### Added
 
 - Maintainer guides for running and handing over Food Help, and a local dry run of the job that checks Kingston's hours. No effect on any site.
+- Version 2 of the hours job, built and simulated but not connected, and one `food-help-verification` check for every pull request. No effect on any site.
 - Kingston and Brockville holiday warnings for December 25 and 26, 2026 and January 1, 2027. On those dates a listing without a confirmed date-specific entry says to check hours before going, still shows its published hours text, and is left out of “Open now or later today”.
 - A "Help keep Food Help running" section on the project homepage listing ways to support the project, with a "Support us" button in the main navigation and a footer link. Sponsorship amounts are not published; validation rejects prices in that copy.
 - Brockville in the project homepage's community list.

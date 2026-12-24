@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:food-help:operations:change-record:v2",
+  "title": "Change record v2",
+  "description": "Committed beside an automated listing change. The checks replay it against the previous listings and accept only an identical result.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "run_id",
+    "job_id",
+    "community",
+    "recorded_on",
+    "policy_sha256",
+    "base_dataset_sha256",
+    "result_dataset_sha256",
+    "changes"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "run_id": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/key"
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "community": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/id"
+    },
+    "recorded_on": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/date"
+    },
+    "policy_sha256": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/sha256"
+    },
+    "base_dataset_sha256": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/sha256"
+    },
+    "result_dataset_sha256": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/sha256"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "listing_key",
+          "listing_sha256",
+          "rule",
+          "path",
+          "current",
+          "proposed",
+          "affected_from",
+          "affected_to",
+          "validation",
+          "sources"
+        ],
+        "properties": {
+          "listing_key": {
+            "$ref": "urn:food-help:operations:common:v2#/$defs/listing_key"
+          },
+          "listing_sha256": {
+            "$ref": "urn:food-help:operations:common:v2#/$defs/sha256"
+          },
+          "rule": {
+            "$ref": "urn:food-help:operations:common:v2#/$defs/rule"
+          },
+          "path": {
+            "$ref": "urn:food-help:operations:common:v2#/$defs/text"
+          },
+          "current": {},
+          "proposed": {},
+          "affected_from": {
+            "$ref": "urn:food-help:operations:common:v2#/$defs/date"
+          },
+          "affected_to": {
+            "anyOf": [
+              {
+                "$ref": "urn:food-help:operations:common:v2#/$defs/date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "validation": {
+            "const": "passed"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "url",
+                "excerpt",
+                "observed_at",
+                "capture_sha256"
+              ],
+              "properties": {
+                "url": {
+                  "$ref": "urn:food-help:operations:common:v2#/$defs/url"
+                },
+                "excerpt": {
+                  "$ref": "urn:food-help:operations:common:v2#/$defs/text"
+                },
+                "observed_at": {
+                  "$ref": "urn:food-help:operations:common:v2#/$defs/timestamp"
+                },
+                "capture_sha256": {
+                  "$ref": "urn:food-help:operations:common:v2#/$defs/sha256"
+                }
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

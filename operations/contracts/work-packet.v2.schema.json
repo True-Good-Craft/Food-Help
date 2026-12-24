@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:food-help:operations:work-packet:v2",
+  "title": "Work packet v2",
+  "description": "What the execution service gives a worker after it has checked authority and claimed the listings. It holds published records only, never private notes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "reference",
+    "job_id",
+    "community",
+    "base",
+    "policy_sha256",
+    "issued_at",
+    "expires_at",
+    "today",
+    "listings"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "reference": {
+      "$ref": "urn:food-help:operations:job-reference:v2"
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "community": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/id"
+    },
+    "base": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/base"
+    },
+    "policy_sha256": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/sha256"
+    },
+    "issued_at": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/timestamp"
+    },
+    "expires_at": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/timestamp"
+    },
+    "today": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/date"
+    },
+    "listings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "listing_key",
+          "listing_sha256",
+          "priority",
+          "reasons",
+          "organization",
+          "record"
+        ],
+        "properties": {
+          "listing_key": {
+            "$ref": "urn:food-help:operations:common:v2#/$defs/listing_key"
+          },
+          "listing_sha256": {
+            "$ref": "urn:food-help:operations:common:v2#/$defs/sha256"
+          },
+          "priority": {
+            "enum": [
+              1,
+              2,
+              3
+            ]
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:food-help:operations:common:v2#/$defs/text"
+            }
+          },
+          "organization": {
+            "type": "string"
+          },
+          "record": {
+            "description": "The published record, as checked by the resources schema.",
+            "type": "object"
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 5
+    }
+  }
+}

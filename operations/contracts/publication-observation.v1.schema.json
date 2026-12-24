@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:food-help:operations:publication-observation:v1",
+  "title": "Publication observation v1",
+  "description": "What an independent observer, such as Lighthouse, saw on a live site. It reports; it does not approve.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "observation_id",
+    "observer",
+    "project_key",
+    "community",
+    "observed_revision",
+    "observed_data_sha256",
+    "observed_at",
+    "status"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "observation_id": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/key"
+    },
+    "observer": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/id"
+    },
+    "project_key": {
+      "const": "food-help"
+    },
+    "community": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/id"
+    },
+    "observed_revision": {
+      "anyOf": [
+        {
+          "$ref": "urn:food-help:operations:common:v2#/$defs/revision"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observed_data_sha256": {
+      "anyOf": [
+        {
+          "$ref": "urn:food-help:operations:common:v2#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observed_at": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/timestamp"
+    },
+    "status": {
+      "description": "observed: both values were read. partial or unavailable: they were not.",
+      "enum": [
+        "observed",
+        "partial",
+        "unavailable"
+      ]
+    }
+  }
+}

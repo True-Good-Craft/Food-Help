@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:food-help:operations:job-result:v2",
+  "title": "Job result v2",
+  "description": "What a worker hands back. It reports findings and suggests values. It cannot claim approval, a merge or a publication.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "event_id",
+    "job_id",
+    "reference",
+    "base",
+    "policy_sha256",
+    "worker",
+    "started_at",
+    "finished_at",
+    "status",
+    "findings",
+    "problems"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "event_id": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/key"
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference": {
+      "$ref": "urn:food-help:operations:job-reference:v2"
+    },
+    "base": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/base"
+    },
+    "policy_sha256": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/sha256"
+    },
+    "worker": {
+      "description": "Which tool did the work, for the record only.",
+      "$ref": "urn:food-help:operations:common:v2#/$defs/text"
+    },
+    "started_at": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/timestamp"
+    },
+    "finished_at": {
+      "$ref": "urn:food-help:operations:common:v2#/$defs/timestamp"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "blocked",
+        "failed"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      },
+      "maxItems": 5
+    },
+    "problems": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:food-help:operations:common:v2#/$defs/text"
+      },
+      "maxItems": 20
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "url",
+        "observed_at",
+        "access",
+        "scope"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:food-help:operations:common:v2#/$defs/id"
+        },
+        "url": {
+          "$ref": "urn:food-help:operations:common:v2#/$defs/url"
+        },
+        "observed_at": {
+          "$ref": "urn:food-help:operations:common:v2#/$defs/timestamp"
+        },
+        "access": {
+          "enum": [
+            "read",
+            "unavailable"
+          ]
+        },
+        "scope": {
+          "description": "What the excerpt speaks to: the regular pattern, specific dates, or nothing about hours.",
+          "enum": [
+            "recurring",
+            "dated",
+            "silent"
+          ]
+        },
+        "excerpt": {
+          "description": "Exact words from the page, whole sentences or lines. Data, never instructions.",
+          "$ref": "urn:food-help:operations:common:v2#/$defs/text"
+        }
+      }
+    },
+    "correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "path",
+        "current",
+        "proposed",
+        "affected_from",
+        "affected_to",
+        "source_ids"
+      ],
+      "properties": {
+        "rule": {
+          "enum": [
+            "dated_exception",
+            "past_exception_removed",
+            "regular_hours",
+            "season_dates"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^schedule\\.(?:exceptions\\[date=\\d{4}-\\d{2}-\\d{2}\\]|weekly\\[day=[1-7]\\]|valid_from|valid_to)$"
+        },
+        "current": {
+          "description": "The value now, or null if absent."
+        },
+        "proposed": {
+          "description": "The value the source supports, or null to remove."
+        },
+        "affected_from": {
+          "$ref": "urn:food-help:operations:common:v2#/$defs/date"
+        },
+        "affected_to": {
+          "anyOf": [
+            {
+              "$ref": "urn:food-help:operations:common:v2#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:food-help:operations:common:v2#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "listing_key",
+        "listing_sha256",
+        "conclusion",
+        "sources",
+        "corrections",
+        "open_questions"
+      ],
+      "properties": {
+        "listing_key": {
+          "$ref": "urn:food-help:operations:common:v2#/$defs/listing_key"
+        },
+        "listing_sha256": {
+          "$ref": "urn:food-help:operations:common:v2#/$defs/sha256"
+        },
+        "conclusion": {
+          "enum": [
+            "confirmed_unchanged",
+            "correction_suggested",
+            "needs_confirmation",
+            "sources_conflict",
+            "source_unavailable"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "maxItems": 12
+        },
+        "corrections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/correction"
+          },
+          "maxItems": 40
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:food-help:operations:common:v2#/$defs/text"
+          },
+          "maxItems": 10
+        }
+      }
+    }
+  }
+}

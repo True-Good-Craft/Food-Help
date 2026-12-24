@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:food-help:operations:common:v2",
+  "title": "Shared shapes for contract v2",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "pattern": "\\S"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,119}$"
+    },
+    "listing_key": {
+      "type": "string",
+      "pattern": "^v1:\\[\"[a-z0-9-]+\",\"[a-z0-9-]+\"\\]$",
+      "maxLength": 240
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://",
+      "maxLength": 2000
+    },
+    "mode": {
+      "enum": [
+        "simulation",
+        "investigation",
+        "proposal",
+        "execution"
+      ]
+    },
+    "base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_revision",
+        "dataset_sha256"
+      ],
+      "properties": {
+        "source_revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "dataset_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "rule": {
+      "enum": [
+        "dated_exception",
+        "past_exception_removed",
+        "regular_hours",
+        "season_dates",
+        "review_refreshed"
+      ]
+    }
+  }
+}

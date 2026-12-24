@@ -16,6 +16,18 @@ Inspect generated screenshots in `artifacts/screenshots/`, Playwright's HTML rep
 
 Automated accessibility checks cannot establish complete accessibility. Before a real production proof, manually review keyboard/focus order, screen-reader announcements, zoom, print and supported phone installation. Verify Android and iOS standalone launch, first-visit offline readiness, reconnection and browser eviction behaviour on actual devices. Desktop WebKit is not proof of every iOS installed-app condition.
 
+## The check that guards `main`
+
+`food-help-verification` is the one name to require. It passes only if these all ran and succeeded; a failed, cancelled, skipped or missing part fails it.
+
+| Part | Covers |
+| --- | --- |
+| `select`, `check` | The communities a change affects, in three browsers |
+| `contract` | SO-001's messages, rules and full simulated lifecycle |
+| `scope` | What an automated pull request may contain, judged by the base branch's code |
+
+An ordinary pull request from a person passes `scope` without limits. Bots, `automation/` branches and change records never do. The project homepage's browser tests are still separate: run `npm run project:check`.
+
 ## Definition of done for the generic repository
 
 - An operator can change only a selected community folder, run setup/check/build, and obtain the complete static deployment.

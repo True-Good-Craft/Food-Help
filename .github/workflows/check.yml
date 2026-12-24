@@ -50,3 +50,69 @@ jobs:
             artifacts/reports/
             artifacts/screenshots/
           retention-days: 7
+  # The SO-001 contract, rules and full simulated lifecycle.
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node --test tests/unit/operations*.test.ts
+      - run: npm run job -- simulate
+  # Runs the base branch's own copy of the rules. The proposed change is fetched as data and never executed here.
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: github.event_name == 'pull_request'
+        with:
+          node-version-file: .node-version
+      - if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --quiet origin "refs/pull/${NUMBER}/head"
+          if [ ! -f operations/v2/check-scope.ts ]; then
+            # Only while the rules themselves are first being added, by a person.
+            if [ "$AUTHOR_TYPE" = User ] && [[ "$BRANCH" != automation/* ]]; then echo 'The base branch has no change-scope rules yet.'; exit 0; fi
+            echo 'An automated change cannot be judged without rules on the base branch.'; exit 1
+          fi
+          npm ci --ignore-scripts
+          node operations/v2/check-scope.ts --base "$BASE" --head "$HEAD" --branch "$BRANCH" --author-type "$AUTHOR_TYPE"
+      - if: github.event_name != 'pull_request'
+        run: echo 'Not a pull request, so there is no proposed change to judge.'
+  # The one check to require. Its logic is written here, not in a script, because an automated change cannot edit workflows.
+  food-help-verification:
+    if: always()
+    needs: [select, check, contract, scope]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          set -euo pipefail
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          echo "$NEEDS" | jq -e '
+            (keys == ["check", "contract", "scope", "select"])
+            and all(.[]; .result == "success")
+            and (.select.outputs.matrix | fromjson | (keys == ["site"]) and (.site | length > 0 and all(type == "string" and test("^(deployments|examples)/[a-z0-9-]+$"))))
+          ' > /dev/null || { echo 'Verification failed, was cancelled, was skipped or did not finish.'; exit 1; }
+          echo 'Every required check ran and passed.'
