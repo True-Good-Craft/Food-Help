@@ -22,7 +22,8 @@ On 2026-12-24 both communities were released at `058e9ed` (PR 29, holiday warnin
 ## Known limits
 
 - Nobody is told when a review is late or the holiday list is about to end.
-- GitHub does not enforce review or checks on `main`, and does not protect the release branches. The rules are followed by habit.
+- GitHub now requires a pull request and a passing, up-to-date `select` check on `main`. That check only chooses which communities to test. A failed community test does not yet block a merge.
+- Release branches cannot be deleted or moved backwards, and only the operator can move them. See [rollback](deployment.md#rollback).
 - Real-phone installation has not been recorded as tested.
 - The hub's browser tests are not part of the GitHub checks, which run community checks only.
 - The [data rights review](licensing.md#real-community-data) covers only the first eight Kingston listings. Later Kingston listings and Brockville have source attribution but no recorded rights review.
@@ -35,13 +36,14 @@ On 2026-12-24 both communities were released at `058e9ed` (PR 29, holiday warnin
 ## Decisions for the operator
 
 1. **Holidays.** Add the rest of 2027's Ontario public holidays to both sites?
-2. **Review thresholds** for SO-001, now only proposed: look 14 days ahead for holidays and ending schedules, re-review confirmed listings after 30 days and unresolved ones after 7.
-3. **Repeat visits.** With no record of attempts, a listing that cannot be settled stays first in line every day. Suggested: Airtable records the last attempt and a next date, and the job skips the listing until then.
-4. **Backlog.** All 20 Kingston listings are due. At five a day the first pass takes four days. Accept that, or do one supervised catch-up first?
-5. **Live contract.** Approve what [the job guide](../operations/README.md#before-any-live-use) lists before any live run.
-6. **Protect `main` and `release/*`** in GitHub settings?
-7. **Brockville in search engines:** allow it?
-8. **A stand-in.** Nobody is named to approve or release if the operator is unavailable.
+2. **Live contract.** Approve what [the job guide](../operations/README.md#before-any-live-use) lists before any live run.
+3. **Brockville in search engines:** allow it?
+4. **A stand-in.** Nobody is named to approve or release if the operator is unavailable.
+
+Settled on 2026-12-24, but not yet in effect because nothing here runs SO-001:
+
+- Five listings a day at 06:00 Toronto time. Look 14 days ahead for holidays and ending seasons. Recheck confirmed listings after 30 days and follow up unsettled ones within 7.
+- Airtable keeps each listing's last investigation and next date, so an unsettled listing no longer stays first in line. Listings that are held, assigned or awaiting a proposal are left out.
 
 ## Later, if wanted
 

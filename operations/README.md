@@ -6,7 +6,7 @@ A job is repeatable work on Food Help that a person or an AI tool can be assigne
 | --- | --- |
 | `jobs/<id>.md` and `.json` | What the job is, for people and for the checks |
 | `contracts/*.schema.json` | The exact shape of an assignment and a result |
-| `policies/*.proposed.json` | Suggested thresholds, not adopted |
+| `policies/*.proposed.json` | Thresholds used by the version 1 dry run |
 | `lib.ts`, `cli.ts` | Checks, and the `npm run job` command |
 | `fixtures/` | A valid assignment, one with an injected instruction, and an example result |
 
@@ -70,7 +70,7 @@ Each of these needs the operator's approval and a separate reviewed change:
 2. A trusted sender, verified outside the message. The credential lives in the host's secret store.
 3. An independent read of the current Airtable order, authorization and run, matched to the message. If any is missing, paused, revoked or unreachable, the job stops as blocked.
 4. A durable record of occurrences, claimed before work starts, so two workers cannot take the same one.
-5. Adopted thresholds in place of the proposed file.
+5. Selection from the Airtable queue. The operator has adopted the thresholds and the order (see [status](../docs/roadmap.md)), but version 1 still chooses by the review dates in `resources.json` and knows nothing of holds, assignments or next dates.
 6. A decision on whether the job may open a pull request. Merging and releasing stay with the operator.
 
 Any provider can then run it. The likely first is a Claude Code cloud task started by an API call, which would need its own adapter and no change here.

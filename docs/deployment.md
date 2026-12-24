@@ -112,7 +112,12 @@ npm run release -- --site deployments/kingston --ref <commit-or-tag> --publish
 
 ## Rollback
 
-Retain one recoverable complete artifact, exact source revision, selected configuration and hosting release identifier per community. Reactivating that community's previous immutable Pages deployment is the fastest recovery when available. Alternatively, preserve local work, check out the former shared-source commit/tag, and run the explicit release command for that target/revision again. Pre-consolidation commits do not contain the new CLI or folder layout; use the retained hosting deployment/artifact for those. Never mix files from separate releases. Keep old covered source available for recipients.
+Retain one recoverable complete artifact, exact source revision, selected configuration and hosting release identifier per community. Recover in this order:
+
+1. Reactivate that community's previous Pages deployment in Cloudflare. This is the fastest step and changes nothing in Git.
+2. Open a pull request that reverts the faulty change on `main`, merge it, and release the new commit normally.
+
+GitHub refuses to move a `release/*` branch backwards or delete it, for everyone including the operator, so releasing an older commit no longer works. After step 1 the branch and the live site disagree until step 2 is done; do not release anything else for that community in between. Pre-consolidation commits do not contain the new CLI or folder layout; use the retained hosting deployment/artifact for those. Never mix files from separate releases. Keep old covered source available for recipients.
 
 After rollback, verify actual hashes/headers, HTML, public JSON and offline installation. Existing workers detect the restored release as a controlled update; users may need to accept it. Other communities stay on their own approved releases. A domain redirect is a separate rollback concern: browser-cached permanent redirects cannot be instantly recalled.
 

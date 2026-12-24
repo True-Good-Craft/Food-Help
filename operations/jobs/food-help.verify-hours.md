@@ -26,7 +26,7 @@ Machine-readable limits are in [the job file](food-help.verify-hours.json). The 
 
    In the two weeks before the holiday list itself ends, every listing counts as urgent. This job cannot extend that list, which lives in `site.json`; tell the operator.
 
-   These numbers are [proposals](../policies/hours-review.proposed.json) awaiting the operator.
+   This is version 1's own order, from [its settings file](../policies/hours-review.proposed.json). The operator has since adopted a different one that uses each listing's next investigation date in Airtable and leaves out held, assigned and pending listings. Do not use this command to decide what real work is due.
 3. **Find sources.** Start from the listing's own evidence. Prefer the provider's page or dated post, then the municipality, then referral listings such as 211. Referral listings can support a finding but not carry one.
 4. **Read regular hours.** Copy the exact words. Note the date you checked and any date on the page.
 5. **Look for exceptions.** Search the provider's news and social posts for holiday and temporary changes. Each needs a start and an end date. If the year is not stated, say it was inferred and raise it as a question.

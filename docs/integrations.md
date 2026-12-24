@@ -61,8 +61,9 @@ One row per field. Status moves New → Ready → Approved → In PR → Applied
 
 Recorded from a read-only check. Nothing in Airtable was changed.
 
-- SO-001 is a draft with no due date. Its authorization is requested, not granted. No run exists.
-- The rules for delegated dispatch, execution, authorization checks and publication boundaries are drafts for review.
-- The Next Verification field is blank on every listing and Last Verified on most, so the job here uses review dates from `resources.json`.
+- SO-001 is a draft, limited to simulation, with no due date. No authorization is in force and no run exists.
+- The rules for delegated dispatch, execution, authorization checks and publication boundaries are active. They still require the operator's separate approval of facts, merging and release.
+- Listings now carry Last Investigation, Investigation Outcome and Next Investigation, set by whoever investigates. The daily refresh does not touch them. Review dates in `resources.json` record something else: when the public listing was last reviewed.
+- Some Kingston listings are held for an answer or already assigned. The reasons stay in Airtable.
 - One table description names a planning file that no longer exists. The Updates description above replaces it for Food Help.
 - Some organization documents still use the base's former name and an older account of how the project homepage is published. [Deployment](deployment.md#hosting-map) is current.

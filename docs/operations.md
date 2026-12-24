@@ -35,7 +35,7 @@ A direct confirmation from a provider can support a listing without a public lin
 | January, May, September | A new regional community meal calendar is expected for Brockville. Its church meals have no dates after December 2026 until then. |
 | When a dated season ends | Replace the dates, or mark the listing accordingly. |
 
-The current state of each listing is in its community's `REVIEW.md`. For what is due in Kingston now, run `npm run job -- select --file operations/fixtures/assignment.valid.json`. Brockville has no job yet; use its `REVIEW.md`.
+The current state of each listing is in its community's `REVIEW.md`. What to investigate next in Kingston is decided by the Next Investigation date and the holds in Airtable's Listings table; without Airtable, use `REVIEW.md` and review dates. `npm run job -- select` is a dry run that knows only review dates. Brockville has no job yet; use its `REVIEW.md`.
 
 ## Release a community
 
@@ -71,7 +71,7 @@ Give the full current commit in the lease. If the push is refused, someone else 
 ## When something is wrong
 
 - **Wrong information is live.** Correct it and release. If the right answer is unknown, mark the schedule unconfirmed or the service temporarily unavailable; do not guess. Copies already downloaded cannot be recalled.
-- **A release broke a site.** Reactivate the previous deployment in Cloudflare Pages, or release the previous commit. See [rollback](deployment.md#rollback).
+- **A release broke a site.** Reactivate the previous deployment in Cloudflare Pages, then revert the change on `main` and release that. A release branch cannot go back to an older commit. See [rollback](deployment.md#rollback).
 - **A release branch is missing.** The site is still up. Recover the live commit from the site's `/about/` page or the host's deployment list before recreating the branch.
 - **Airtable or automation is down.** The sites are unaffected. Work from `resources.json` and `REVIEW.md`.
 - **The repository or host account is lost.** Any clone has the full source and data. Any static host that can set headers can serve `dist/<community>/`; see [hosting options](deployment.md#hosting-options). The domain, DNS and email routing need the operator's account.
