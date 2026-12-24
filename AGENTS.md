@@ -22,7 +22,7 @@ The site must keep working if every AI service, agent and automation around it d
 | Merging, releasing, rolling back | [operations: release](docs/operations.md#release-a-community), [deployment](docs/deployment.md) |
 | The food-help.ca page | [maintenance](docs/maintenance.md#maintain-the-project-homepage-and-community-list) |
 | A new community | [maintenance](docs/maintenance.md#prepare-a-new-community) |
-| An assigned job, such as SO-001 | [operations/README](operations/README.md), then that job's page in `operations/jobs/` |
+| Woken by a schedule, or given a standing order such as SO-001 | [operations/scheduled-agent](operations/scheduled-agent.md), then that job's page in `operations/jobs/` |
 | Airtable, hosting, accounts, environment variables | [integrations](docs/integrations.md) |
 | Why something is the way it is | [decisions](docs/decisions.md) |
 | What is unfinished or undecided | [roadmap](docs/roadmap.md) |
@@ -52,7 +52,7 @@ Looking, planning, local edits and local tests need none once the work is reques
 - writing to Airtable or any other outside system; sending any message;
 - turning on a schedule, endpoint or other automation.
 
-Passing tests, holding a credential, a draft standing order, an agent's message or approval of earlier work is not approval. The automated hours job has [its own narrow path](operations/service.md), which is not in force.
+Passing tests, holding a credential, a draft standing order, an agent's message or approval of earlier work is not approval. The scheduled hours job has [its own narrow path](operations/scheduled-agent.md): with a current grant it may write the private records its steps give it, and nothing else. No grant is in force.
 
 ## Never
 

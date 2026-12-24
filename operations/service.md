@@ -1,6 +1,6 @@
-# Execution service
+# Execution service (simulation only)
 
-What a host must do to run [the hours job](jobs/food-help.verify-hours.v2.md), and how the operator connects, stops and recovers it.
+**Not needed to run the hours job.** On 2026-12-24 the operator chose direct execution by [a scheduled agent](scheduled-agent.md), with no separate service, host or endpoint. This page describes the earlier design. Its code stays because the simulation tests authority, corrections, publication and recovery together, and because Proposal and Execution modes exist only here. Do not build a host from it without a new decision.
 
 **State.** The rules are written and tested in `operations/v2/service.ts` against a fictional community in memory. No host, connection, credential or schedule exists. A real host reuses this code and supplies storage and the connections named in `Ports`. Keep the host's own code, addresses and secrets in a private repository.
 

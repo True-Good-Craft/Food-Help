@@ -33,6 +33,10 @@ The evaluator runs the first command and gives the tested session a fresh clone 
 
 GitHub runs the same kinds of cases with known answers on every change. Those tests are public, so passing them proves the code, not the reader.
 
+## Scheduled work test
+
+A replacement agent must be able to find and do its assigned job from the records and this repository alone. Give a fresh session [the scheduled prompt](../operations/scheduled-agent.md#replacing-the-agent) and nothing else. With an empty queue it must end after one query. Before its first real batch, the operator watches one complete run.
+
 ## Cold-start check
 
 Use a new empty folder, and an account or session with no memory of this project:

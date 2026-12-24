@@ -1,6 +1,8 @@
 # Operational jobs
 
-A job is repeatable work on Food Help that a person or an AI tool can be assigned. This folder says exactly what a job may do and checks what it hands back. Everything here runs locally. Nothing is connected to a real service, runs on a schedule or publishes, and the site does not use any of it.
+**Woken by a schedule? Go to [the scheduled agent page](scheduled-agent.md).**
+
+A job is repeatable work on Food Help that a person or an AI tool can be assigned. This folder says exactly what a job may do and checks what it hands back. The code here opens no connection to the operational records: a scheduled agent reads and writes them itself, as each step tells it. Nothing publishes, and the site does not use any of it.
 
 | File | Purpose |
 | --- | --- |
@@ -8,8 +10,10 @@ A job is repeatable work on Food Help that a person or an AI tool can be assigne
 | `contracts/*.schema.json` | The exact shape of an assignment and a result |
 | `policies/*.proposed.json` | Thresholds used by the version 1 dry run |
 | `policies/verify-hours.v2.json` | Settings adopted by the operator for version 2 |
-| `v2/` | Version 2: selection, rules, execution service, simulation |
-| [`service.md`](service.md) | Version 2: interface, connections, stop, recovery, turning it on |
+| [`scheduled-agent.md`](scheduled-agent.md) | How a scheduled agent finds, does and closes its work |
+| `v2/direct.ts` | The steps of that work |
+| `v2/` | Version 2: selection, evidence and correction rules, simulation |
+| [`service.md`](service.md) | The earlier service design, kept as a simulation |
 | `lib.ts`, `cli.ts` | Version 1 checks, and the `npm run job` command |
 | `fixtures/` | A valid assignment, one with an injected instruction, and an example result |
 
@@ -18,7 +22,7 @@ A job is repeatable work on Food Help that a person or an AI tool can be assigne
 | Job | Standing order | State |
 | --- | --- | --- |
 | [`food-help.verify-hours`, version 1](jobs/food-help.verify-hours.md) | SO-001 | Local dry run on real listings |
-| [`food-help.verify-hours`, version 2](jobs/food-help.verify-hours.v2.md) | SO-001 | Built and simulated. Not connected or authorized |
+| [`food-help.verify-hours`, version 2](jobs/food-help.verify-hours.v2.md) | SO-001 | Direct execution built and tested on fictional records. Not authorized |
 
 The order ID belongs to Airtable, the job ID to this repository, and the operation (`verify_hours`) is the word used in the message.
 
@@ -70,7 +74,7 @@ A worker's result can only claim blocked, failed or one of the three research ou
 
 ## Before any live use
 
-Version 1 has no live mode and will not get one. [Version 2](service.md#turning-it-on) has the steps.
+Version 1 has no live mode and will not get one. Version 2 does, through [a scheduled agent](scheduled-agent.md) and the operator's grant.
 
 ## Adding a job
 
