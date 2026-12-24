@@ -1,6 +1,6 @@
 # Kingston aggregate analytics
 
-The Kingston configuration enables the existing Lighthouse ingestion v3 contract at `https://lighthouse.buscore.ca/metrics/event`, using `site_key=kingston_food_help`. This is a staged source change for operator review, not evidence of production activation. Publish the collector's new-origin support before this website configuration.
+The Kingston configuration enables the existing Lighthouse ingestion v3 contract at `https://lighthouse.buscore.ca/metrics/event`, using `site_key=kingston_food_help`. It has been released; the steps below apply to any later change. Publish collector support before a website configuration that depends on it.
 
 ## Choice and scope
 

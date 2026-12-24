@@ -1,0 +1,17 @@
+{
+  "job_id": "food-help.verify-hours",
+  "order_id": "SO-001",
+  "operation": "verify_hours",
+  "project_key": "food-help",
+  "status": "dry_run_only",
+  "site": "deployments/kingston",
+  "policy": "operations/policies/hours-review.proposed.json",
+  "max_listings": 5,
+  "automatic_retries": 0,
+  "permitted": ["read_repository", "read_public_sources", "write_local_result"],
+  "correctable_paths": {
+    "recurring": ["schedule.kind", "schedule.confirmed", "schedule.weekly", "schedule.valid_from", "schedule.valid_to", "schedule.note"],
+    "dated": ["schedule.exceptions", "notices"],
+    "bookkeeping": ["schedule.evidence_ids", "evidence", "verification", "updated_on"]
+  }
+}

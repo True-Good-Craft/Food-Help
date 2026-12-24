@@ -6,6 +6,6 @@
     "noEmit": true, "resolveJsonModule": true, "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true, "verbatimModuleSyntax": true, "skipLibCheck": true
   },
-  "include": ["src", "scripts", "tests", ".generated/*.d.ts", "*.config.ts"],
+  "include": ["src", "scripts", "operations", "tests", ".generated/*.d.ts", "*.config.ts"],
   "exclude": ["src/service-worker.ts"]
 }

@@ -14,7 +14,7 @@ There is no compulsory CLA, copyright transfer or requirement to buy TGC hosting
 
 ## Real community data
 
-The eight Kingston listings in `deployments/kingston/resources.json` contain reviewed material referencing provider websites, the City of Kingston and 211 Ontario. The available source and local legacy records do not establish a blanket open-data grant covering all imported material. Keep the current statement: no separate open-data licence is asserted for this deployment. Publication of a directory is not a representation that every field can be relicensed.
+The Kingston listings in `deployments/kingston/resources.json` contain reviewed material referencing provider websites, the City of Kingston and 211 Ontario. The available source and local legacy records do not establish a blanket open-data grant covering all imported material. Keep the current statement: no separate open-data licence is asserted for this deployment. Publication of a directory is not a representation that every field can be relicensed.
 
 The outstanding rights review covers summaries, access/eligibility wording, schedule notes, evidence notes and any extracted third-party compilation material in the records below. Source URLs remain in the authoritative JSON; they are evidence references, not licence receipts.
 

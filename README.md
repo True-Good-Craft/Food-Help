@@ -6,7 +6,7 @@ The project homepage at [food-help.ca](https://food-help.ca) is a separate stati
 
 **A new community requires no changes to generic application source.** Shared software lives on `main`; each community supplies a folder containing `site.json`, `resources.json`, optional `assets/` and optional sanitized `usage.json`. Building and releasing one community does not update another.
 
-The real Kingston configuration and eight reviewed listings are in `deployments/kingston/`, for [kingston.food-help.ca](https://kingston.food-help.ca). The neutral starter in `examples/exampleville/` is fictional and excluded from indexing. It must not be used to find real services.
+Two communities are live: Kingston, Ontario in `deployments/kingston/` for [kingston.food-help.ca](https://kingston.food-help.ca), and Brockville, Ontario in `deployments/brockville/` for [brockville.food-help.ca](https://brockville.food-help.ca). The neutral starter in `examples/exampleville/` is fictional and excluded from indexing. It must not be used to find real services.
 
 ## Work on the project homepage
 
@@ -75,13 +75,16 @@ Published schedules are never a live availability feed. Location is optional and
 | `examples/exampleville/` | Neutral fictional starter and test fixture |
 | `src/`, `schemas/`, `scripts/` | Shared application, data contracts and tooling |
 | `src/copy/en.ts` | Application copy and documented additive language path |
+| `operations/` | Definitions and local checks for assigned maintenance jobs; not part of the site |
 | `tests/` | Unit, contract, browser, offline and synthetic-community checks |
 | `.github/workflows/` | Repeatable validation, separate from explicit publication |
 | `.generated/`, `artifacts/`, `dist/project/`, `dist/<deployment_id>/` | Disposable generated output; never hand-maintained authority |
 
+Maintainers and AI tools start with [AGENTS](AGENTS.md). See [operations](docs/operations.md) for corrections and releases, [decisions](docs/decisions.md) for why things are as they are, [roadmap](docs/roadmap.md) for open work, [integrations](docs/integrations.md) for outside services, and [continuity](docs/continuity.md) for taking over.
+
 Read [maintenance](docs/maintenance.md) for adding listings, communities and shared upgrades; [architecture](docs/architecture.md) for generation/offline behaviour; [interoperability](docs/interoperability.md) for the preserved v1/HSDS mapping; [verification](docs/verification.md) for automated versus physical-device evidence; and the [changelog](CHANGELOG.md) for unreleased user-visible changes.
 
-Software and supporting documentation use [MPL-2.0](LICENSE). The font retains [OFL-1.1](src/assets/fonts/OFL.txt), fictional datasets retain CC0-1.0, and real Kingston data has no asserted blanket open-data licence. [NOTICE](NOTICE.md) and [licensing](docs/licensing.md) explain coverage, attribution and source availability. Self-hosting and commercial software use do not require buying TGC services.
+Software and supporting documentation use [MPL-2.0](LICENSE). The font retains [OFL-1.1](src/assets/fonts/OFL.txt), fictional datasets retain CC0-1.0, and real community data has no asserted blanket open-data licence. [NOTICE](NOTICE.md) and [licensing](docs/licensing.md) explain coverage, attribution and source availability. Self-hosting and commercial software use do not require buying TGC services.
 
 `main` is the shared development source. Community release pointers select exact reviewed commits; adding a folder or merging shared software is not an instruction to deploy every community. Validation and publication remain separate. Hosting success alone is not proof of offline readiness, analytics delivery or physical-phone reliability.
 
