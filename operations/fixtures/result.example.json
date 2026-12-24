@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "job_id": "food-help.verify-hours",
+  "assignment": {
+    "version": 1,
+    "mode": "dry_run",
+    "project_key": "food-help",
+    "order_id": "SO-001",
+    "operation": "verify_hours",
+    "task_key": "SIM-SO001-001",
+    "occurrence_id": "SIM-001"
+  },
+  "base": {
+    "source_revision": "e0f3db07d6ebf988f92ae165ffcb6539bcb84ffe",
+    "dataset_sha256": "a34e97152edc3fe2755afae007d2ed42f80098398656e0f8fb13ecbc0e6e1112"
+  },
+  "started_at": "2026-12-24T17:19:16Z",
+  "finished_at": "2026-12-24T17:19:16Z",
+  "outcome": "review_required",
+  "listings": [
+    {
+      "resource_id": "partners-in-mission",
+      "listing_sha256": "7f5e6b6bf5d8933904292d5f2c53953aacad5c6e6a5e6acb221608f3fad4a292",
+      "conclusion": "correction_proposed",
+      "sources": [
+        {
+          "id": "assistance",
+          "url": "https://www.kingstonfoodbank.ca/get-assistance/",
+          "source_kind": "provider",
+          "checked_on": "2026-12-24",
+          "access": "read",
+          "scope": "recurring",
+          "excerpt": "Shopping appointments are 9:15am – 11:30am and 1:15pm – 3:30pm. We are closed evenings, weekends and holidays."
+        }
+      ],
+      "corrections": [
+        {
+          "path": "schedule.exceptions",
+          "change_kind": "dated",
+          "current": [
+            {
+              "date": "2026-09-07",
+              "confirmed": true,
+              "intervals": [],
+              "note": "Closed for Labour Day; provider closes on holidays.",
+              "evidence_ids": [
+                "source-1"
+              ]
+            },
+            {
+              "date": "2026-10-12",
+              "confirmed": true,
+              "intervals": [],
+              "note": "Closed for Thanksgiving; provider closes on holidays.",
+              "evidence_ids": [
+                "source-1"
+              ]
+            },
+            {
+              "date": "2026-12-25",
+              "confirmed": true,
+              "intervals": [],
+              "note": "Closed for Christmas; provider closes on holidays.",
+              "evidence_ids": [
+                "source-1"
+              ]
+            }
+          ],
+          "proposed": [
+            {
+              "date": "2026-09-07",
+              "confirmed": true,
+              "intervals": [],
+              "note": "Closed for Labour Day; provider closes on holidays.",
+              "evidence_ids": [
+                "source-1"
+              ]
+            },
+            {
+              "date": "2026-10-12",
+              "confirmed": true,
+              "intervals": [],
+              "note": "Closed for Thanksgiving; provider closes on holidays.",
+              "evidence_ids": [
+                "source-1"
+              ]
+            },
+            {
+              "date": "2026-12-25",
+              "confirmed": true,
+              "intervals": [],
+              "note": "Closed for Christmas; provider closes on holidays.",
+              "evidence_ids": [
+                "source-1"
+              ]
+            },
+            {
+              "date": "2027-01-01",
+              "confirmed": true,
+              "intervals": [],
+              "note": "Closed for New Year's Day; provider closes on holidays.",
+              "evidence_ids": [
+                "source-1"
+              ]
+            }
+          ],
+          "source_ids": [
+            "assistance"
+          ],
+          "reason": "The provider closes on holidays and January 1 is an Ontario public holiday."
+        },
+        {
+          "path": "evidence",
+          "change_kind": "bookkeeping",
+          "current": [
+            {
+              "id": "source-1",
+              "source_kind": "provider",
+              "url": "https://www.kingstonfoodbank.ca/get-assistance/",
+              "checked_on": "2026-09-04",
+              "note": "Provider shopping appointments, intake, ID guidance, service area, monthly limit, no delivery and holiday closure; service times supersede 211.",
+              "supports": [
+                "name",
+                "summary",
+                "food_access_purpose",
+                "official_url",
+                "eligibility",
+                "limitations",
+                "before_you_go",
+                "cost",
+                "schedule",
+                "access.walk_in",
+                "access.appointment_required",
+                "access.registration_required",
+                "access.identification_required"
+              ]
+            },
+            {
+              "id": "source-2",
+              "source_kind": "referral_directory",
+              "url": "https://211ontario.ca/service/68953414/partners-in-mission-food-bank-food-bank/",
+              "checked_on": "2026-09-04",
+              "note": "Corroborates new 4 Harvey Street address and phone; published map coordinates.",
+              "supports": [
+                "name",
+                "location",
+                "phone"
+              ]
+            }
+          ],
+          "proposed": [
+            {
+              "id": "source-1",
+              "source_kind": "provider",
+              "url": "https://www.kingstonfoodbank.ca/get-assistance/",
+              "checked_on": "2026-12-24",
+              "note": "Provider shopping appointments, intake, ID guidance, service area, monthly limit, no delivery and holiday closure; service times supersede 211.",
+              "supports": [
+                "name",
+                "summary",
+                "food_access_purpose",
+                "official_url",
+                "eligibility",
+                "limitations",
+                "before_you_go",
+                "cost",
+                "schedule",
+                "access.walk_in",
+                "access.appointment_required",
+                "access.registration_required",
+                "access.identification_required"
+              ]
+            },
+            {
+              "id": "source-2",
+              "source_kind": "referral_directory",
+              "url": "https://211ontario.ca/service/68953414/partners-in-mission-food-bank-food-bank/",
+              "checked_on": "2026-09-04",
+              "note": "Corroborates new 4 Harvey Street address and phone; published map coordinates.",
+              "supports": [
+                "name",
+                "location",
+                "phone"
+              ]
+            }
+          ],
+          "source_ids": [
+            "assistance"
+          ],
+          "reason": "Page read again."
+        },
+        {
+          "path": "verification",
+          "change_kind": "bookkeeping",
+          "current": {
+            "reviewed_on": "2026-09-04",
+            "method": "multiple_sources",
+            "state": "confirmed"
+          },
+          "proposed": {
+            "reviewed_on": "2026-12-24",
+            "method": "multiple_sources",
+            "state": "confirmed"
+          },
+          "source_ids": [
+            "assistance"
+          ],
+          "reason": "Reviewed today."
+        },
+        {
+          "path": "updated_on",
+          "change_kind": "bookkeeping",
+          "current": "2026-10-02",
+          "proposed": "2026-12-24",
+          "source_ids": [
+            "assistance"
+          ],
+          "reason": "Changed today."
+        }
+      ],
+      "open_questions": []
+    },
+    {
+      "resource_id": "salvation-army-pantry",
+      "listing_sha256": "ab307a02cc2e8d0f3623f2b71990b1039f8e3467efd792f830150f03344f9de4",
+      "conclusion": "source_unavailable",
+      "sources": [
+        {
+          "id": "referral",
+          "url": "https://211ontario.ca/service/69035083/salvation-army-the-community-and-family-services-kingston-citadel/",
+          "source_kind": "referral_directory",
+          "checked_on": "2026-12-24",
+          "access": "unavailable",
+          "scope": "silent"
+        }
+      ],
+      "corrections": [],
+      "open_questions": [
+        "The only schedule source refused automated reading. Suggested: call the provider for collection and holiday times."
+      ]
+    },
+    {
+      "resource_id": "st-marys-drop-in",
+      "listing_sha256": "dc9b2de4ec7190a3419d71a9d405c81809bd2b6568bd88485536a2b7279c0202",
+      "conclusion": "confirmed_unchanged",
+      "sources": [
+        {
+          "id": "drop-in",
+          "url": "https://stmaryscathedral.ca/dropincentre/",
+          "source_kind": "provider",
+          "checked_on": "2026-12-24",
+          "access": "read",
+          "scope": "recurring",
+          "excerpt": "Opening Hours: Monday to Friday 1:00 PM to 3:30 PM"
+        }
+      ],
+      "corrections": [],
+      "open_questions": [
+        "No hours are stated for December 25 or January 1. Suggested: ask the provider.",
+        "A news item on the same page says 1-4PM. Suggested: keep 3:30, the stated opening hours, and ask."
+      ]
+    },
+    {
+      "resource_id": "lionhearts-market-artillery-park",
+      "listing_sha256": "efb66105bf1d14b0189195384398b11cd7509b3684fa5782f0e48740e69982ac",
+      "conclusion": "confirmed_unchanged",
+      "sources": [
+        {
+          "id": "markets",
+          "url": "https://www.lionhearts.ca/kingston/our-programs/fresh-food-market-pop-ups/",
+          "source_kind": "provider",
+          "checked_on": "2026-12-24",
+          "access": "read",
+          "scope": "recurring",
+          "excerpt": "Artillery Park Aquatic Centre, 382 Bagot Street, Kingston, Saturdays, 10:00 am to 1:00 pm"
+        }
+      ],
+      "corrections": [],
+      "open_questions": [
+        "No hours are stated for Saturday, December 26. Suggested: check the market account on Instagram, then ask."
+      ]
+    },
+    {
+      "resource_id": "lionhearts-market-st-lawrence-college",
+      "listing_sha256": "b32cb23d2ba7ef6b93cbffc215a82aed8a5d4dab4a3ab09aa67def0ab0b23853",
+      "conclusion": "confirmed_unchanged",
+      "sources": [
+        {
+          "id": "markets",
+          "url": "https://www.lionhearts.ca/kingston/our-programs/fresh-food-market-pop-ups/",
+          "source_kind": "provider",
+          "checked_on": "2026-12-24",
+          "access": "read",
+          "scope": "dated",
+          "excerpt": "Thursdays: Sept 10, 24, Oct 8, 22, Nov 5, 19, Dec 3, 10 a.m. to 12 p.m.",
+          "applies_from": "2026-09-10",
+          "applies_to": "2026-12-03"
+        }
+      ],
+      "corrections": [],
+      "open_questions": [
+        "The last listed date was December 3 and no 2027 dates are posted. Suggested: ask for winter dates."
+      ]
+    }
+  ],
+  "deferred": [
+    "lionhearts-market-wj-henderson",
+    "lionhearts-market-ymca-wright-crescent",
+    "lunch-by-george",
+    "marthas-table",
+    "good-food-box-kingston",
+    "storehouse-of-hope",
+    "lionhearts-market-kingston-east",
+    "lionhearts-market-rideau-heights",
+    "lionhearts-market-seniors-association",
+    "trellis-breakfast",
+    "trellis-fresh-food-stall",
+    "brit-smith-social-market",
+    "lionhearts-market-isabel-turner",
+    "loretta-meal-program",
+    "good-times-diner"
+  ],
+  "problems": [],
+  "external_actions": []
+}

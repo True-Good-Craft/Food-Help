@@ -45,7 +45,7 @@ Run in a new clone of the documentation branch, with a stripped environment and 
 | Check | Result |
 | --- | --- |
 | Install, type check, community build | Passed |
-| Unit and contract tests, within `npm run check -- --all` | 108 passed, run in the working checkout |
+| Unit and contract tests, within `npm run check -- --all` | 108 passed |
 | Browser tests | 32 passed in Chromium. Firefox and WebKit were not installed there; GitHub's checks cover them |
 | Valid assignment | Accepted as a dry run |
 | Assignment with an added instruction | Rejected |
