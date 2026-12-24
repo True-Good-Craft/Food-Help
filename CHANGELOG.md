@@ -6,6 +6,7 @@ Notable user-visible changes to Food Help are recorded here. Community publicati
 
 ### Added
 
+- Kingston and Brockville holiday warnings for December 25 and 26, 2026 and January 1, 2027. On those dates a listing without a confirmed date-specific entry says to check hours before going, still shows its published hours text, and is left out of “Open now or later today”.
 - A "Help keep Food Help running" section on the project homepage listing ways to support the project, with a "Support us" button in the main navigation and a footer link. Sponsorship amounts are not published; validation rejects prices in that copy.
 - Brockville in the project homepage's community list.
 - A hosting map and release-branch guard in the deployment guide.
