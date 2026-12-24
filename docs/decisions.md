@@ -66,6 +66,10 @@ Entries marked † describe a design whose reason was not recorded when it was m
 
 **The first job is a dry run.** SO-001 checks hours and proposes. It cannot open a pull request, publish or run by itself. Its message contract has no live mode, so turning it on takes a deliberate, reviewed change.
 
+**Code decides, the worker reports (December 24).** The operator wants routine corrections published without waiting, and only exceptions brought to a person. So the AI worker gets no credential and cannot approve anything. Fixed rules decide, the service reads each page again itself, and GitHub works the change out a second time from its record. A smaller share of automatic changes was accepted in return for never guessing. Rejected: letting a worker open pull requests, trusting its quotations, and running unattended under the operator's own GitHub account, which can bypass protections.
+
+**Each listing is cleared by name.** Automatic change starts with an empty list, because data rights and the reliability of each provider's page differ.
+
 ## Gaps in the record
 
 - Entries marked †.

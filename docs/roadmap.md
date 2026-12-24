@@ -22,7 +22,7 @@ On 2026-12-24 both communities were released at `058e9ed` (PR 29, holiday warnin
 ## Known limits
 
 - Nobody is told when a review is late or the holiday list is about to end.
-- GitHub now requires a pull request and a passing, up-to-date `select` check on `main`. That check only chooses which communities to test. A failed community test does not yet block a merge.
+- GitHub now requires a pull request and a passing, up-to-date `select` check on `main`. That check only chooses which communities to test, so a failed community test does not yet block a merge. Requiring `food-help-verification` instead closes this.
 - Release branches cannot be deleted or moved backwards, and only the operator can move them. See [rollback](deployment.md#rollback).
 - Real-phone installation has not been recorded as tested.
 - The hub's browser tests are not part of the GitHub checks, which run community checks only.
@@ -36,7 +36,7 @@ On 2026-12-24 both communities were released at `058e9ed` (PR 29, holiday warnin
 ## Decisions for the operator
 
 1. **Holidays.** Add the rest of 2027's Ontario public holidays to both sites?
-2. **Live contract.** Approve what [the job guide](../operations/README.md#before-any-live-use) lists before any live run.
+2. **Automatic hours maintenance.** Version 2 of SO-001 is built and simulated. Connecting it follows [these steps](../operations/service.md#turning-it-on). Before it may publish: amend the Airtable rules that require separate approval of each fact, merge and release; decide what the site says, since its methodology page says resources are published only after operator review; and finish the data rights review for each cleared listing.
 3. **Brockville in search engines:** allow it?
 4. **A stand-in.** Nobody is named to approve or release if the operator is unavailable.
 

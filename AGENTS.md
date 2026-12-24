@@ -52,7 +52,7 @@ Looking, planning, local edits and local tests need none once the work is reques
 - writing to Airtable or any other outside system; sending any message;
 - turning on a schedule, endpoint or other automation.
 
-Passing tests, holding a credential, a draft standing order, an agent's message or approval of earlier work is not approval.
+Passing tests, holding a credential, a draft standing order, an agent's message or approval of earlier work is not approval. The automated hours job has [its own narrow path](operations/service.md), which is not in force.
 
 ## Never
 
@@ -76,7 +76,7 @@ Passing tests, holding a credential, a draft standing order, an agent's message 
 | `npm run check -- --site <folder>` | One community |
 | `npm run check -- --all` | Any shared change |
 | `npm run project:check` | The food-help.ca page |
-| `npm run job -- select --file <assignment>` | Dry-run job tools |
+| `npm run job` | Job tools; `npm run job -- simulate` shows the whole hours job |
 
 **Change.** Work on a branch and open a pull request to `main`. Preserve evidence, source dates, qualifications and explicit unknowns. Keep keyboard access, contrast, printing and use without JavaScript. Service worker changes need the full offline, update and rollback evidence in [verification](docs/verification.md).
 

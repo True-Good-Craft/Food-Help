@@ -12,7 +12,7 @@ The directories need only a static host and a domain. Everything else here suppo
 
 No AI provider is a dependency. `AGENTS.md` holds the instructions; `CLAUDE.md` only points to it, and any other tool's file should do the same.
 
-**Lighthouse** names two things. *Lighthouse* is True Good Craft's separate monitoring project: it runs the analytics collector and is the intended independent observer of live sites. No observer verdict reaches this repository yet, so a person checks each release. *Lighthouse Operations* is the Airtable base below.
+**Lighthouse** names two things. *Lighthouse* is True Good Craft's separate monitoring project: it runs the analytics collector and is the intended independent observer of live sites. No observer verdict reaches this repository yet, so a person checks each release. [This](../operations/service.md#lighthouse) is what it would report. *Lighthouse Operations* is the Airtable base below.
 
 ## Environment variables
 
