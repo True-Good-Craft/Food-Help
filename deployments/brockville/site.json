@@ -35,6 +35,14 @@
     "phone": "911",
     "description": "For immediate danger or a life-threatening emergency."
   },
+  "jurisdiction": {
+    "coverage_through": "2027-02-14",
+    "warning_dates": [
+      { "date": "2026-12-25", "note": "Christmas Day is an Ontario public holiday. Check hours with the provider unless a date-specific notice is shown.", "source_url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays", "checked_on": "2026-12-24" },
+      { "date": "2026-12-26", "note": "Boxing Day is an Ontario public holiday. Check hours with the provider unless a date-specific notice is shown.", "source_url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays", "checked_on": "2026-12-24" },
+      { "date": "2027-01-01", "note": "New Year’s Day is an Ontario public holiday. Check hours with the provider unless a date-specific notice is shown.", "source_url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays", "checked_on": "2026-12-24" }
+    ]
+  },
   "review": {
     "interval_days": 30
   },

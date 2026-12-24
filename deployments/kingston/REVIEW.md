@@ -95,3 +95,7 @@ Outstanding source questions remain open:
 - **Dataset rights:** no blanket open-data licence has been established for all provider/211/City-derived material. Follow the specific review in [licensing](../../docs/licensing.md#real-community-data); keep the current rights statement meanwhile.
 
 Private correspondence and permission receipts belong outside this public repository. Public evidence notes should describe the finding without exposing private contact details. See [maintenance](../../docs/maintenance.md) for edit/check/release steps.
+
+## Holiday warnings
+
+`site.json` `jurisdiction` lists the Ontario public holidays reviewed through **2027-02-14** (December 25 and 26, 2026 and January 1, 2027). The next one is Family Day, February 15, 2027. After the coverage date every weekly and dated schedule shows as uncertain, so review and extend the list **before 2027-02-14**. A warning is not a closure: add a confirmed date exception when a provider states its holiday hours.
