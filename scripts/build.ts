@@ -43,18 +43,12 @@ async function buildSelected(options: BuildOptions): Promise<{ release: string; 
   }
   if (production && !sourceUrl) throw new Error('Production requires --source-url for the corresponding covered source, or --source-revision with a configured GitHub repository URL');
   if (sourceUrl) { if (new URL(sourceUrl).protocol !== 'https:') throw new Error('Covered source URL must use HTTPS'); site.software_source_url = sourceUrl; }
-  const publicResources = source.resources.filter(validation.isPublished);
-  const compatibilityFor = (review: boolean) => digest(JSON.stringify({ deployment_id: site.deployment_id, dataset_id: source.dataset_id, contract: 1, taxonomy: 1, browse_views: 1, resolved_costs: 1, review_drafts: review, language: site.language, time_zone: site.time_zone, review: site.review, jurisdiction: site.jurisdiction ?? null }));
-  const datasetFor = (resources: Dataset['resources'], compatibility: string): PublicDataset => {
-    const value: PublicDataset = { ...source, organizations: source.organizations.filter(org => resources.some(r => r.organization_id === org.id)), resources, deployment_id: site.deployment_id, compatibility_id: compatibility, dataset_version: '', data_updated_on: resources.map(r => r.updated_on).sort().at(-1) ?? null };
-    value.dataset_version = digest(JSON.stringify(value));
-    return value;
-  };
-  const publicCompatibility = compatibilityFor(false);
-  const publicData = datasetFor(publicResources, publicCompatibility); validation.assertDataset(publicData, 'public');
+  // Loaded after the contracts above exist, because it uses the generated validators.
+  const { compatibilityFor, datasetFor, publicDataFor, serializePublicData }: typeof import('./lib/public-data.ts') = await import('./lib/public-data.ts');
+  const publicData = publicDataFor(site, source); validation.assertDataset(publicData, 'public');
   const reviewResources = source.resources.filter(resource => resource.publication_status !== 'withdrawn' && resource.service_condition !== 'closed');
-  const compatibility = reviewDrafts ? compatibilityFor(true) : publicCompatibility;
-  const data = reviewDrafts ? datasetFor(reviewResources, compatibility) : publicData;
+  const compatibility = reviewDrafts ? compatibilityFor(site, source, true) : publicData.compatibility_id;
+  const data = reviewDrafts ? datasetFor(site, source, reviewResources, compatibility) : publicData;
   if (reviewDrafts) validation.assertDataset(data, 'review');
   if (JSON.stringify(publicData).length > 5_000_000 || JSON.stringify(data).length > 5_000_000) throw new Error('v1 supports at most 5 MB of resource JSON');
   let usage: Usage | undefined;
@@ -94,7 +88,7 @@ async function buildSelected(options: BuildOptions): Promise<{ release: string; 
   const download = document(simple, site, assets, false, standaloneCSS).replace('</main>', `${licenseAppendix}</main>`).replace(/href="\/(?!\/)/g, `href="${site.canonical_origin}/`).replace(/<img[^>]*>/g, '');
   await write('/directory/download.html', download); headers['/directory/download.html'] = { ...securityHeaders(download, site, production), 'X-Robots-Tag': 'noindex, follow' }; routes['/directory/download.html'] = '/directory/download.html';
   headers['/directory/download'] = headers['/directory/download.html']!; routes['/directory/download'] = '/directory/download.html';
-  await write('/data/v1/resources.json', JSON.stringify(publicData, null, 2) + '\n');
+  await write('/data/v1/resources.json', serializePublicData(publicData));
   headers['/data/v1/resources.json'] = { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex' };
   if (reviewDrafts) {
     await write('/data/review/resources.json', JSON.stringify(data, null, 2) + '\n');
