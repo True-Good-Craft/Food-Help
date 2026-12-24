@@ -98,4 +98,4 @@ Private correspondence and permission receipts belong outside this public reposi
 
 ## Holiday warnings
 
-`site.json` `jurisdiction` lists the Ontario public holidays reviewed through **2027-02-14** (December 25 and 26, 2026 and January 1, 2027). The next one is Family Day, February 15, 2027. After the coverage date every weekly and dated schedule shows as uncertain, so review and extend the list **before 2027-02-14**. A warning is not a closure: add a confirmed date exception when a provider states its holiday hours.
+`site.json` `jurisdiction` lists the Ontario public holidays reviewed through **2027-02-14** (December 25 and 26, 2026 and January 1, 2027). The next one is Family Day, February 15, 2027. After the coverage date nearly every weekly and dated schedule shows as uncertain, so review and extend the list **before 2027-02-14**. A warning is not a closure: add a confirmed date exception when a provider states its holiday hours.

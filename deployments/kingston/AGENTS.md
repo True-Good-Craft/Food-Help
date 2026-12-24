@@ -8,6 +8,6 @@ Changes to resource facts, analytics policy, public usage data, the canonical do
 
 Kingston requirements belong in `deployments/kingston/`. Never add Kingston-specific behaviour to generic platform source. Run `npm run check -- --site deployments/kingston` before release. A release selects Kingston explicitly; neither another community's publication nor a shared-source merge is a Kingston release approval.
 
-The public operator is True Good Craft; Jamie Whelan is the operator's review owner for the current listings. The existing 2026-09-04 source-review dates and 30-day interval make the next review due 2026-10-04. These are carried-forward review dates, not new verification during migration. Follow `REVIEW.md`; unresolved hours and access details must remain visible until reviewed evidence resolves them.
+The public operator is True Good Craft; Jamie Whelan is the operator's review owner for the current listings. Records use a 30-day review interval from their own `verification.reviewed_on` date. As of 2026-12-24 every record is past it; the oldest were last reviewed on 2026-09-04. Follow `REVIEW.md`; unresolved hours and access details must remain visible until reviewed evidence resolves them.
 
 No separate open-data licence is asserted for this dataset. Preserve source attribution and the configured rights statement until the operator establishes and approves a material-specific grant. Software MPL licensing does not supply provider or 211 data rights.

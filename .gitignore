@@ -9,3 +9,11 @@ coverage/
 .env.*
 !.env.example
 *.local
+
+# Local tool state and secrets
+.claude/
+CLAUDE.local.md
+.DS_Store
+.wrangler/
+*.pem
+*.key

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "mode": "dry_run",
+  "project_key": "food-help",
+  "order_id": "SO-001",
+  "operation": "verify_hours",
+  "task_key": "SIM-SO001-001",
+  "occurrence_id": "SIM-001"
+}

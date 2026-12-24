@@ -1,0 +1,8 @@
+{
+  "status": "proposed",
+  "note": "Suggested thresholds for the operator to review. Not adopted. Used only to order work in dry runs.",
+  "holiday_lookahead_days": 14,
+  "expiry_lookahead_days": 14,
+  "confirmed_review_days": 30,
+  "unresolved_review_days": 7
+}

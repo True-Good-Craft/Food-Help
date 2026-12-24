@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:food-help:operations:assignment:v1",
+  "title": "Assignment v1 (dry run only)",
+  "description": "Exactly seven keys. Carries no credentials, links, instructions or grants. A live mode needs a new contract version.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "mode", "project_key", "order_id", "operation", "task_key", "occurrence_id"],
+  "properties": {
+    "version": { "const": 1 },
+    "mode": { "const": "dry_run" },
+    "project_key": { "const": "food-help" },
+    "order_id": { "type": "string", "pattern": "^SO-[0-9]{3}$" },
+    "operation": { "type": "string", "pattern": "^[a-z][a-z_]{0,39}$" },
+    "task_key": { "type": "string", "pattern": "^SIM-[A-Z0-9][A-Z0-9-]{0,59}$" },
+    "occurrence_id": { "type": "string", "pattern": "^SIM-[A-Z0-9][A-Z0-9-]{0,59}$" }
+  }
+}

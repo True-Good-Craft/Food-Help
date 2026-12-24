@@ -88,11 +88,13 @@ Do not claim provider-neutral files mean every host has identical security capab
 
 ## Independent release arrangement
 
+For the short procedure, including releasing from a machine without all three browsers, see [operations](operations.md#release-a-community).
+
 `main` contains shared source and community folders. Each participating hosting project follows only its own explicit `release/<community>` pointer to a reviewed exact commit, with a fixed `--site deployments/<community>` build command and `dist/<deployment_id>` output. Release pointers are not forks for application development. Disable automatic builds from ordinary development branches and unrelated preview branches before merging shared changes into a Git-connected repository.
 
 Validation workflows can discover configured communities. A release must name one community and one exact revision; it must not iterate over all folders. Editing Kingston data, adding a folder, or merging shared software does not authorize or trigger another community's release. Hosting setup and custom hostname creation remain separate explicit operations.
 
-For the consolidation, retain historical `kingston` and the previous complete artifact until the replacement arrangement is deployed and production-verified. Then retire `kingston` as the active release branch without deleting its history. Record actual hosting state and deployed artifact identity in the private release evidence; this operating document is not a receipt asserting an unperformed transition.
+The September 2026 move from the old `kingston` branch is complete. That branch is gone; the tags `kingston/pre-consolidation-2026-09-14` and `kingston/2026-09-14-consolidation` preserve both sides of it.
 
 The release command requires a clean checkout at the specified commit or tag. Preserve any local work before switching revisions. The target must be a direct `deployments/<community>` folder with matching deployment ID and real, reviewed data.
 
@@ -110,13 +112,18 @@ npm run release -- --site deployments/kingston --ref <commit-or-tag> --publish
 
 ## Rollback
 
-Retain one recoverable complete artifact, exact source revision, selected configuration and hosting release identifier per community. Reactivating that community's previous immutable Pages deployment is the fastest recovery when available. Alternatively, preserve local work, check out the former shared-source commit/tag, and run the explicit release command for that target/revision again. Pre-consolidation commits do not contain the new CLI or folder layout; use the retained hosting deployment/artifact for those. Never mix files from separate releases. Keep old covered source available for recipients.
+Retain one recoverable complete artifact, exact source revision, selected configuration and hosting release identifier per community. Recover in this order:
+
+1. Reactivate that community's previous Pages deployment in Cloudflare. This is the fastest step and changes nothing in Git.
+2. Open a pull request that reverts the faulty change on `main`, merge it, and release the new commit normally.
+
+GitHub refuses to move a `release/*` branch backwards or delete it, for everyone including the operator, so releasing an older commit no longer works. After step 1 the branch and the live site disagree until step 2 is done; do not release anything else for that community in between. Pre-consolidation commits do not contain the new CLI or folder layout; use the retained hosting deployment/artifact for those. Never mix files from separate releases. Keep old covered source available for recipients.
 
 After rollback, verify actual hashes/headers, HTML, public JSON and offline installation. Existing workers detect the restored release as a controlled update; users may need to accept it. Other communities stay on their own approved releases. A domain redirect is a separate rollback concern: browser-cached permanent redirects cannot be instantly recalled.
 
 ## Approval and hosting changes
 
-Local mechanical generation and testing follow approved implementation scope. Provider publication decisions, changing public data rights/analytics policy, external publishing, GitHub creation/push, production deploys, DNS, hostnames and redirects require the operator’s applicable explicit approval. Passing tests is evidence for review, not authorization to act externally.
+Local mechanical generation and testing follow approved implementation scope. Provider publication decisions, changing public data rights/analytics policy, external publishing, GitHub repository creation, pushes and merges, production deploys, DNS, hostnames and redirects require the operator’s applicable explicit approval. Passing tests is evidence for review, not authorization to act externally.
 
 Authorized hosting changes reconcile current state with a named project's desired state. Read the existing settings, report the intended effect, touch only the selected project/hostname, and retain recovery information. Use the narrowest supported rule scope for disabling HTML rewriting, host-managed crawler changes and unwanted analytics injection. Email-obfuscation code is a transformation, not itself analytics; identify scripts before reporting collection. Avoid unrelated zone policies, DNS/mail records and TGC services. Keep tokens and receipts outside repository files.
 
