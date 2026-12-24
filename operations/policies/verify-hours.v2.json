@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "job_id": "food-help.verify-hours",
+  "order_id": "SO-001",
+  "operation": "verify_hours",
+  "project_key": "food-help",
+  "time_zone": "America/Toronto",
+  "run_at": "06:00",
+  "max_listings": 5,
+  "automatic_retries": 0,
+  "holiday_lookahead_days": 14,
+  "seasonal_lookahead_days": 14,
+  "confirmed_recheck_days": 30,
+  "unresolved_followup_days": 7,
+  "run_minutes": 90,
+  "capture_max_age_minutes": 180,
+  "observation_max_age_minutes": 30,
+  "observation_wait_minutes": 60,
+  "grant_max_days": 30,
+  "communities": {
+    "kingston": {
+      "folder": "deployments/kingston",
+      "autonomous_listings": []
+    }
+  }
+}

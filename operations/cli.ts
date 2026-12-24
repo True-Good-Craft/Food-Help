@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: MPL-2.0
-// Dry-run helper: npm run job -- receive|select|check --file <json> [--receipts <json>] [--now <ISO time>]
+// Version 2 commands are in v2/cli.ts. Version 1 dry run: npm run job -- receive|select|check --file <json> [--receipts <json>] [--now <ISO time>]
 import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { generateContracts } from '../scripts/lib/contracts.ts';
+import { commands, run, usage } from './v2/cli.ts';
 
+if (commands.includes(process.argv[2] ?? '')) { await run(process.argv[2]!, process.argv.slice(3)); }
+else {
 const { positionals: [command], values } = parseArgs({ allowPositionals: true, options: { file: { type: 'string' }, receipts: { type: 'string' }, now: { type: 'string' } } });
-if (!command || !['receive', 'select', 'check'].includes(command) || !values.file) throw new Error('Use: npm run job -- receive|select|check --file <json> [--receipts <json>] [--now <ISO time>]');
+if (!command || !['receive', 'select', 'check'].includes(command) || !values.file) throw new Error(`Version 1 dry run: npm run job -- receive|select|check --file <json> [--receipts <json>] [--now <ISO time>]\n${usage}`);
 await generateContracts();
 const { checkResult, jobs, listingHash, receiveAssignment, selectListings, sha256 } = await import('./lib.ts');
 const validation: typeof import('../src/validation.ts') = await import('../src/validation.ts');
@@ -38,4 +41,5 @@ if (command === 'check') {
     const fingerprint = (id: string) => listingHash(context.data, context.data.resources.find(item => item.id === id)!);
     console.log(JSON.stringify({ job_id: intake.job.job_id, base: { source_revision: context.sourceRevision, dataset_sha256: sha256(context.datasetText) }, policy_status: context.policy.status, selected: selected.map(item => ({ ...item, listing_sha256: fingerprint(item.resource_id) })), deferred: deferred.map(item => item.resource_id) }, null, 2));
   }
+}
 }

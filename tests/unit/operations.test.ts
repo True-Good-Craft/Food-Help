@@ -136,5 +136,6 @@ test('unsupported, stale or out-of-scope results are refused', () => {
 });
 test('the job stays a dry run on proposed thresholds, and the application does not depend on it', async () => {
   assert.equal(job.status, 'dry_run_only'); assert.equal(job.max_listings, 5); assert.equal(job.automatic_retries, 0); assert.equal(policy.status, 'proposed');
-  for (const folder of ['src', 'scripts']) for (const file of await readdir(folder, { recursive: true })) if (/\.(ts|mjs)$/.test(file)) assert.doesNotMatch(await read(`${folder}/${file}`), /operations\//, file);
+  // Building, serving and releasing a site never need the job tools. Only the check command compiles them, so they are type-checked.
+  for (const folder of ['src', 'scripts']) for (const file of await readdir(folder, { recursive: true })) if (/\.(ts|mjs)$/.test(file) && file !== 'check.ts') assert.doesNotMatch(await read(`${folder}/${file}`), /operations\//, file);
 });
