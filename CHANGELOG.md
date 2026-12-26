@@ -6,6 +6,7 @@ Notable user-visible changes to Food Help are recorded here. Community publicati
 
 ### Added
 
+- Kingston holiday closures: Storehouse of Hope on December 28 and January 4, Lunch by George from December 28 to January 1, and Martha’s Table on December 31 and January 1. Regular hours are unchanged.
 - Maintainer guides for running and handing over Food Help, and a local dry run of the job that checks Kingston's hours. No effect on any site.
 - Version 2 of the hours job, built and simulated but not connected, and one `food-help-verification` check for every pull request. No effect on any site.
 - Steps that let a scheduled agent do the hours job directly in the operational records, for investigation only and not in force. No effect on any site.

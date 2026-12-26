@@ -26,7 +26,9 @@ describe('configured holiday warnings', () => {
     expect(publishedSchedule(find('marthas-table'), site, morning('2026-12-25')).kind).toBe('none');
   });
   it('leaves ordinary days before and after the holidays unchanged', () => {
-    const { site, data } = communities[0]!, van = data.resources.find(resource => resource.id === 'lunch-by-george')!;
+    // Regular hours only: a provider's own dated closures would otherwise change the answer.
+    const { site, data } = communities[0]!, listing = data.resources.find(resource => resource.id === 'lunch-by-george')!;
+    const van = { ...listing, schedule: { ...listing.schedule, exceptions: [] } };
     for (const date of ['2026-12-24', '2026-12-28', '2027-01-04']) expect(scheduledToday(van, site, morning(date))).toBe(true);
   });
 });
