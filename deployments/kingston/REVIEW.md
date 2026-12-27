@@ -4,20 +4,20 @@ This is an operator checklist, not a replacement dataset. Authoritative provider
 
 **Review owner:** Jamie Whelan, for True Good Craft. The public correction address is the address in `site.json`. Review sources sooner when a correction, closure or changed schedule is reported. Automation can flag a due review; it cannot approve a provider fact.
 
-Four existing listings retain their **2026-09-04** verification date. Their next 30-day review target is **2026-10-04**. Martha’s Table (direct provider update, corroborated by the City food-supports page) and Lunch by George (provider homepage) were re-reviewed on **2026-09-29**, so their next target is **2026-10-29**. Brit Smith Social Market was newly checked against the current City food-support page on **2026-09-15** for the explicit no-fee classification only. Loretta Meal Program and Brit Smith Social Market were re-reviewed on **2026-10-02** after a St. Vincent de Paul email, so their next target is **2026-11-01**. These dates are maintenance deadlines, not claims of live availability. After an actual review, update the relevant evidence and resource dates and this checklist's derived deadline together; do not advance verification dates for formatting, schema migration or deployment alone.
+As first recorded, four existing listings retained their **2026-09-04** verification date. Their next 30-day review target is **2026-10-04**. Martha’s Table (direct provider update, corroborated by the City food-supports page) and Lunch by George (provider homepage) were re-reviewed on **2026-09-29**, so their next target is **2026-10-29**. Brit Smith Social Market was newly checked against the current City food-support page on **2026-09-15** for the explicit no-fee classification only. Loretta Meal Program and Brit Smith Social Market were re-reviewed on **2026-10-02** after a St. Vincent de Paul email, so their next target is **2026-11-01**. Storehouse of Hope, Lunch by George and Martha’s Table were re-reviewed against their provider pages on **2026-12-26**, so their next target is **2027-01-25**. These dates are maintenance deadlines, not claims of live availability. After an actual review, update the relevant evidence and resource dates and this checklist's derived deadline together; do not advance verification dates for formatting, schema migration or deployment alone.
 
 The browsing classification is cost-derived: `free` appears under **Emergency food**; `low_cost` or `subsidized` appears under **Affordable food**; `mixed` appears in both; missing or `unknown` cost remains unresolved. All eight previously published Kingston resources now have a source-supported `free` cost. No record was duplicated to create a browsing view.
 
 | Resource ID | Current review state | Next review by |
 | --- | --- | --- |
-| `marthas-table` | Confirmed; provider email update 2026-09-29 (daily takeout, weekday delivery by application) | 2026-10-29 |
+| `marthas-table` | Confirmed; provider email update 2026-09-29 (daily takeout, weekday delivery by application); December 31 and January 1 closures added 2026-12-26 (see below) | 2027-01-25 |
 | `loretta-meal-program` | Confirmed; organization-level holiday closures added 2026-10-02 and schedule closures 2026-10-15 (see below). Meal hours were not re-checked against the provider page | 2026-11-01 |
 | `brit-smith-social-market` | Confirmed; cost source newly checked 2026-09-15; organization-level holiday closures added 2026-10-02 and schedule closures 2026-10-15 (see below). Appointment versus walk-in arrangements remain unresolved | 2026-11-01 |
 | `partners-in-mission` | Confirmed; identification shown as conditional from 2026-10-02 (household ID requested, availability qualified by the provider) | 2026-10-04 |
 | `st-marys-drop-in` | Confirmed; holiday arrangements unknown, and some 211-only access and cost details were not freshly verified in the October 2 audit | 2026-10-04 |
-| `lunch-by-george` | Confirmed 2026-09-29: weekday takeaway from the van on Wellington Street near Johnson Street; breakfast 9–10:30, lunch noon–1. Phone 613-484-2984 now maps to the provider homepage, not the superseded 211 listing | 2026-10-29 |
+| `lunch-by-george` | Confirmed 2026-09-29: weekday takeaway from the van on Wellington Street near Johnson Street; breakfast 9–10:30, lunch noon–1. Phone 613-484-2984 now maps to the provider homepage, not the superseded 211 listing; holiday break added 2026-12-26 (see below) | 2027-01-25 |
 | `salvation-army-pantry` | Partially confirmed; Community Choice Pantry collection hours and appointment rules still unconfirmed (see below) | 2026-10-04 |
-| `storehouse-of-hope` | Confirmed; past September 14 restart wording removed 2026-10-02; holiday Mondays now map to the program page | 2026-10-04 |
+| `storehouse-of-hope` | Confirmed; past September 14 restart wording removed 2026-10-02; holiday Mondays now map to the program page; December 28 and January 4 closures added 2026-12-26 (see below) | 2027-01-25 |
 
 ## Trellis HIV & Community Care
 
@@ -51,6 +51,16 @@ An audit of all 18 published listings was reviewed on **2026-10-02**. Core sched
 - **Community Choice Pantry** (`salvation-army-pantry`): Southeast Healthline lists Monday, Wednesday and Friday 1–4 p.m., and its Caregiver Exchange mirror adds appointments, but both were last updated October 30, 2025. Call-first wording stays, and office hours are not used as collection hours.
 - **St. Mary’s:** weekday 1–3:30 p.m., the address and extension 3 were supported. Holiday arrangements remain unknown.
 - **Student Food Box** remains an unlisted lead until public eligibility and permission to list are confirmed.
+
+## December 26, 2026 holiday closures
+
+Dated closures were added from the providers' own pages, read on **2026-12-26**. Regular hours are unchanged and were still stated on those pages.
+
+- **Storehouse of Hope:** closed Mondays December 28 and January 4; reopens January 11 (provider homepage).
+- **Lunch by George:** on its annual break until Monday, January 4, so the weekdays December 28 to January 1 are closed (provider post dated December 19, and its food page). The homepage gave the range December 19 to January 3 on December 25, but that line was gone the next day.
+- **Martha’s Table:** closed December 31 and January 1 (provider holiday schedule). The page prints no year; it is inferred because the other holiday dates there match 2026.
+
+The 211 and City pages, phone numbers, and access and cost details were not re-checked in this change.
 
 ## Lionhearts publication review
 

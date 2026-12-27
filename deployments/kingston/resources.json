@@ -291,10 +291,29 @@
             "evidence_ids": [
               "source-1"
             ]
+          },
+          {
+            "date": "2026-12-31",
+            "confirmed": true,
+            "intervals": [],
+            "note": "Closed for the holidays, according to the provider.",
+            "evidence_ids": [
+              "provider-new-year-closures"
+            ]
+          },
+          {
+            "date": "2027-01-01",
+            "confirmed": true,
+            "intervals": [],
+            "note": "Closed for New Year’s Day.",
+            "evidence_ids": [
+              "provider-new-year-closures"
+            ]
           }
         ],
         "evidence_ids": [
-          "source-1"
+          "source-1",
+          "provider-new-year-closures"
         ]
       },
       "evidence": [
@@ -354,16 +373,26 @@
           "supports": [
             "before_you_go"
           ]
+        },
+        {
+          "id": "provider-new-year-closures",
+          "source_kind": "provider",
+          "url": "https://marthastable.ca/plan-your-visit/",
+          "checked_on": "2026-12-26",
+          "note": "Provider holiday schedule checked December 26, 2026: “CLOSED HOLIDAYS DECEMBER 31” and “CLOSED NEW YEARS DAY JANUARY 1”. The page prints no year; December 31, 2026 and January 1, 2027 are inferred because its other holiday dates match 2026.",
+          "supports": [
+            "schedule"
+          ]
         }
       ],
       "verification": {
-        "reviewed_on": "2026-09-29",
+        "reviewed_on": "2026-12-26",
         "method": "multiple_sources",
         "state": "confirmed"
       },
       "publication_status": "published",
       "service_condition": "active",
-      "updated_on": "2026-09-29"
+      "updated_on": "2026-12-26"
     },
     {
       "id": "loretta-meal-program",
@@ -1463,9 +1492,56 @@
             "intervals": []
           }
         ],
-        "exceptions": [],
+        "exceptions": [
+          {
+            "date": "2026-12-28",
+            "confirmed": true,
+            "intervals": [],
+            "note": "Closed for the annual holiday break. Reopens Monday, January 4.",
+            "evidence_ids": [
+              "provider-holiday-break"
+            ]
+          },
+          {
+            "date": "2026-12-29",
+            "confirmed": true,
+            "intervals": [],
+            "note": "Closed for the annual holiday break. Reopens Monday, January 4.",
+            "evidence_ids": [
+              "provider-holiday-break"
+            ]
+          },
+          {
+            "date": "2026-12-30",
+            "confirmed": true,
+            "intervals": [],
+            "note": "Closed for the annual holiday break. Reopens Monday, January 4.",
+            "evidence_ids": [
+              "provider-holiday-break"
+            ]
+          },
+          {
+            "date": "2026-12-31",
+            "confirmed": true,
+            "intervals": [],
+            "note": "Closed for the annual holiday break. Reopens Monday, January 4.",
+            "evidence_ids": [
+              "provider-holiday-break"
+            ]
+          },
+          {
+            "date": "2027-01-01",
+            "confirmed": true,
+            "intervals": [],
+            "note": "Closed for the annual holiday break. Reopens Monday, January 4.",
+            "evidence_ids": [
+              "provider-holiday-break"
+            ]
+          }
+        ],
         "evidence_ids": [
-          "source-1"
+          "source-1",
+          "provider-holiday-break"
         ]
       },
       "evidence": [
@@ -1524,16 +1600,26 @@
             "before_you_go",
             "location"
           ]
+        },
+        {
+          "id": "provider-holiday-break",
+          "source_kind": "provider",
+          "url": "https://lunchbygeorge.ca/a-holiday-message-from-lunch-by-george/",
+          "checked_on": "2026-12-26",
+          "note": "Provider post dated December 19, 2026, checked December 26: an annual two-week holiday break, with regular breakfast and lunch service returning Monday, January 4, 2027. The provider’s food page says the same. On December 25 its homepage read “Closed December 19th, 2026, through January 3rd, 2027.”; that line was gone on December 26.",
+          "supports": [
+            "schedule"
+          ]
         }
       ],
       "verification": {
-        "reviewed_on": "2026-09-29",
+        "reviewed_on": "2026-12-26",
         "method": "multiple_sources",
         "state": "confirmed"
       },
       "publication_status": "published",
       "service_condition": "active",
-      "updated_on": "2026-10-02"
+      "updated_on": "2026-12-26"
     },
     {
       "id": "salvation-army-pantry",
@@ -1763,11 +1849,30 @@
             "evidence_ids": [
               "source-2"
             ]
+          },
+          {
+            "date": "2026-12-28",
+            "confirmed": true,
+            "intervals": [],
+            "note": "Closed for the holidays, according to the provider. Reopens Monday, January 11.",
+            "evidence_ids": [
+              "provider-holiday-closures"
+            ]
+          },
+          {
+            "date": "2027-01-04",
+            "confirmed": true,
+            "intervals": [],
+            "note": "Closed for the holidays, according to the provider. Reopens Monday, January 11.",
+            "evidence_ids": [
+              "provider-holiday-closures"
+            ]
           }
         ],
         "evidence_ids": [
           "source-1",
-          "source-2"
+          "source-2",
+          "provider-holiday-closures"
         ]
       },
       "evidence": [
@@ -1831,16 +1936,26 @@
             "access.registration_required",
             "access.identification_required"
           ]
+        },
+        {
+          "id": "provider-holiday-closures",
+          "source_kind": "provider",
+          "url": "https://kingstonalliance.ca/",
+          "checked_on": "2026-12-26",
+          "note": "Provider homepage checked December 26, 2026: “Storehouse of Hope is CLOSED on Mondays, Dec 28 and Jan 4, 2027. (It opens again on MON Jan 11 for a hot lunch & gently used clothing.)” The program page still gives the regular Monday lunch, 11:30 a.m.–1 p.m.",
+          "supports": [
+            "schedule"
+          ]
         }
       ],
       "verification": {
-        "reviewed_on": "2026-09-04",
+        "reviewed_on": "2026-12-26",
         "method": "multiple_sources",
         "state": "confirmed"
       },
       "publication_status": "published",
       "service_condition": "active",
-      "updated_on": "2026-10-02"
+      "updated_on": "2026-12-26"
     },
     {
       "id": "lionhearts-market-seniors-association",
